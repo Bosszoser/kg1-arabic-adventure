@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مغامرة الحروف العربية - KG1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Arabic Typesetting', Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(180deg, #5ec4ff 0%, #98dcff 35%, #c7eeff 75%, #e5f7ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* خلفية منقطة مرحة */
+    .polka-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.38) 3px, transparent 3px);
+      background-size: 26px 26px;
+    }
+
+    /* أزرار ثلاثية الأبعاد مبهجة للأطفال */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe77a 0%, #ffcf33 100%);
+      border: 3px solid #fff3b0;
+      box-shadow: 0 5px 0 #d99b00, 0 8px 15px rgba(0, 0, 0, 0.12);
+    }
+    .btn-gold:active {
+      box-shadow: 0 1px 0 #d99b00;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #4cb8ff 0%, #1d8fe1 100%);
+      border: 3px solid #a6dcff;
+      box-shadow: 0 5px 0 #0e62a3, 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+    .btn-blue:active {
+      box-shadow: 0 1px 0 #0e62a3;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #5ce679 0%, #28b846 100%);
+      border: 3px solid #b8f7c5;
+      box-shadow: 0 5px 0 #177a2b, 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+    .btn-green:active {
+      box-shadow: 0 1px 0 #177a2b;
+    }
+
+    .card-glossy {
+      background: linear-gradient(180deg, #fffdf5 0%, #fff4cc 100%);
+      border: 3px solid #ffe07d;
+      box-shadow: 0 5px 0 #e5b842, 0 8px 16px rgba(17, 75, 117, 0.12);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popScale 0.35s ease-out;
+    }
+
+    #wheel-spinner {
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    .haraka-highlight {
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    .is-speaking {
+      animation: speakPulse 0.9s infinite;
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%) !important;
+      border-color: #a7f3d0 !important;
+    }
+  </style>
+</head>
+<body class="polka-bg text-slate-800 pb-28">
+
+  <!-- حاوية الاحتفال -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="sticky top-0 z-30 bg-gradient-to-b from-[#2ca3f5] to-[#4ab5ff] px-3 py-2.5 shadow-md border-b-2 border-white/40">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <!-- بطاقة اسم الطفل -->
+      <button onclick="openNameModal()" class="flex items-center gap-2 bg-white/25 hover:bg-white/35 backdrop-blur-sm border-2 border-white/60 rounded-full py-1 pl-3 pr-1.5 text-white transition active:scale-95">
+        <div class="w-9 h-9 rounded-full bg-amber-300 border-2 border-white flex items-center justify-center text-xl shadow-inner">
+          🐥
+        </div>
+        <span id="child-name-display" class="font-extrabold text-base sm:text-lg truncate max-w-[95px]">مينا</span>
+        <span class="text-xs bg-white/30 rounded-full px-1.5 py-0.5" title="تعديل الاسم">✏️</span>
+      </button>
+
+      <!-- عداد النجوم والعملات والصوت -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 bg-white rounded-full px-2.5 py-1 shadow border-2 border-amber-300">
+          <span class="text-base sm:text-lg">⭐</span>
+          <span id="stars-count" class="font-black text-slate-800 text-sm sm:text-base">0</span>
+        </div>
+
+        <div class="flex items-center gap-1 bg-white rounded-full px-2.5 py-1 shadow border-2 border-yellow-400">
+          <span class="text-base sm:text-lg">🪙</span>
+          <span id="coins-count" class="font-black text-slate-800 text-sm sm:text-base">50</span>
+        </div>
+
+        <button onclick="toggleSound(this)" id="sound-toggle-btn" class="h-9 px-2.5 rounded-full bg-white/30 border-2 border-white/70 flex items-center justify-center gap-1 text-white text-xs sm:text-sm font-black shadow active:scale-90 transition" title="تشغيل أو كتم الصوت">
+          <span id="sound-icon" class="text-base">🔊</span>
+        </button>
+
+        <button onclick="openSettingsModal()" class="w-9 h-9 rounded-full bg-white/30 border-2 border-white/70 flex items-center justify-center text-white text-lg shadow active:scale-90" title="الإعدادات">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-xl mx-auto px-3.5 pt-3 space-y-3.5">
+
+    <!-- ==================== شاشة الخريطة (MAP) ==================== -->
+    <section id="tab-map" class="space-y-3.5">
+      <!-- رسالة الترحيب -->
+      <div class="flex items-center gap-3">
+        <div class="text-5xl animate-float drop-shadow-md shrink-0 cursor-pointer" onclick="speakArabic('أهلاً يا بطل! هيا نلعب مع الحروف!', this)">
+          🐥
+        </div>
+        <div class="relative bg-white rounded-2xl p-3 shadow-md border-2 border-sky-200 flex-1">
+          <p class="font-extrabold text-slate-800 text-base sm:text-lg leading-snug">
+            أهلاً يا <span id="welcome-child-name" class="text-sky-600">مينا</span>! هنروح فين النهاردة؟ اختار جزيرتك! 🏝️
+          </p>
+          <div class="flex items-center justify-between gap-2 mt-1.5">
+            <p class="text-xs font-bold text-slate-500">
+              منهج عربي KG1: (د – ل – ت – خ – ن – س)
+            </p>
+            <button onclick="speakArabic('أهلاً يا بطل! هيا نلعب مع الحروف!', this)" class="shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 text-xs font-black px-2.5 py-1 rounded-full active:scale-95 transition">
+              <span class="speak-btn-icon">🔊</span> <span class="speak-btn-label">اسمع</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- مهمة اليوم -->
+      <div class="card-glossy rounded-2xl p-3.5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 border-2 border-rose-300 flex items-center justify-center text-3xl shrink-0">
+              🎯
+            </div>
+            <div>
+              <h2 class="font-black text-slate-800 text-base sm:text-lg">مهمة اليوم</h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-600">جاوب 5 أسئلة صح واكسب +50 عملة 🪙</p>
+            </div>
+          </div>
+          <div class="text-left shrink-0">
+            <span id="mission-counter" class="font-black text-amber-600 text-lg">0/5</span>
+          </div>
+        </div>
+        <div class="w-full h-3.5 bg-slate-200/90 rounded-full mt-2.5 overflow-hidden border border-amber-300">
+          <div id="mission-bar" class="h-full bg-gradient-to-l from-amber-400 to-orange-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- بيتي وعجلة الحظ -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="openHouseModal()" class="card-glossy btn-3d rounded-2xl p-3 flex items-center gap-3 text-right w-full">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-3xl shrink-0">
+            🏠
+          </div>
+          <div class="flex-1">
+            <h3 class="font-black text-slate-800 text-base">بيتي الجميل</h3>
+            <p class="text-xs font-bold text-slate-600">زيّن بيتك بالعملات الذهبية</p>
+          </div>
+          <span class="text-amber-600 font-black text-lg">⬅️</span>
+        </button>
+
+        <button onclick="openWheelModal()" class="card-glossy btn-3d rounded-2xl p-3 flex items-center gap-3 text-right w-full relative overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">
+            🎡
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-1.5">
+              <h3 class="font-black text-slate-800 text-base">عجلة الحظ</h3>
+              <span id="wheel-badge" class="bg-rose-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full animate-pulse">مجانية!</span>
+            </div>
+            <p class="text-xs font-bold text-slate-600">لف العجلة واكسب عملات ذهبية!</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- مسار الجزر الست -->
+      <div class="bg-gradient-to-b from-[#35a7f7] to-[#1e88e5] rounded-3xl p-4 sm:p-5 border-4 border-white/60 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-4">
+          <span class="bg-white/25 text-white font-black text-sm px-3 py-1 rounded-full border border-white/40">
+            🗺️ خريطة الجزر (6 حروف)
+          </span>
+          <span id="total-stages-badge" class="bg-amber-300 text-slate-900 font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+            0 / 30 مرحلة
+          </span>
+        </div>
+
+        <div id="islands-container" class="space-y-6 relative z-10 py-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== شاشة ألبوم الاستيكرز (ALBUM) ==================== -->
+    <section id="tab-album" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-lg border-4 border-amber-300 text-center">
+        <h2 class="font-black text-2xl text-slate-800">📒 ألبوم الاستيكرز التشجيعي</h2>
+        <p class="text-sm font-bold text-slate-600 mt-1">خلّص كل جزيرة عشان تفتح الاستيكر الخاص بيها!</p>
+      </div>
+      <div id="stickers-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== شاشة صندوق الجوائز (BOX) ==================== -->
+    <section id="tab-box" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 shadow-lg border-4 border-rose-300 text-center space-y-3">
+        <div class="text-6xl animate-float">🎁</div>
+        <h2 class="font-black text-2xl text-slate-800">صندوق الهدايا والمفاجآت</h2>
+        <p class="text-sm font-bold text-slate-600">كل ما تحل أسئلة وتجمع نجوم، بتكسب هدايا يومية!</p>
+
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
+          <p class="font-extrabold text-amber-800 text-base" id="daily-chest-status">
+            هديتك اليومية جاهزة للفتح! ✨
+          </p>
+          <button id="open-chest-btn" onclick="claimDailyChest()" class="btn-gold btn-3d w-full py-3.5 rounded-2xl font-black text-lg text-slate-900">
+            افتح الصندوق الآن (+40 🪙 و +15 ⭐)
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white/95 rounded-3xl p-4 shadow border-2 border-sky-200 space-y-2">
+        <h3 class="font-black text-lg text-sky-800">🏅 بطاقة إنجازات البطل</h3>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="bg-sky-50 p-3 rounded-2xl border border-sky-200">
+            <div class="text-2xl font-black text-sky-600" id="stat-correct">0</div>
+            <div class="text-xs font-bold text-slate-600">إجابة صحيحة</div>
+          </div>
+          <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
+            <div class="text-2xl font-black text-amber-600" id="stat-stickers">0 / 6</div>
+            <div class="text-xs font-bold text-slate-600">استيكر مفتوح</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== شاشة الأبطال (FRIENDS) ==================== -->
+    <section id="tab-friends" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-lg border-4 border-emerald-300 text-center">
+        <h2 class="font-black text-2xl text-slate-800">🏆 لوحة أبطال KG1</h2>
+        <p class="text-sm font-bold text-slate-600 mt-1">نافس أصحابك واجمع نجوم أكتر عشان تطلع المركز الأول!</p>
+      </div>
+      <div id="leaderboard-list" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== شريط التنقل السفلي ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t-2 border-sky-200 shadow-[0_-4px_15px_rgba(0,0,0,0.08)] px-2 py-1.5">
+    <div class="max-w-xl mx-auto grid grid-cols-4 gap-1.5">
+      <button onclick="switchTab('map')" id="nav-map" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl bg-amber-300 text-slate-900 font-black transition">
+        <span class="text-2xl">🗺️</span>
+        <span class="text-xs mt-0.5">الخريطة</span>
+      </button>
+
+      <button onclick="switchTab('friends')" id="nav-friends" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-600 hover:bg-slate-100 font-extrabold transition">
+        <span class="text-2xl">🧸</span>
+        <span class="text-xs mt-0.5">الأبطال</span>
+      </button>
+
+      <button onclick="switchTab('album')" id="nav-album" class="nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-600 hover:bg-slate-100 font-extrabold transition">
+        <span id="album-badge" class="absolute top-1 right-4 bg-rose-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        <span class="text-2xl">📒</span>
+        <span class="text-xs mt-0.5">الألبوم</span>
+      </button>
+
+      <button onclick="switchTab('box')" id="nav-box" class="nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-600 hover:bg-slate-100 font-extrabold transition">
+        <span id="box-badge" class="absolute top-1 right-4 bg-rose-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">1</span>
+        <span class="text-2xl">🎁</span>
+        <span class="text-xs mt-0.5">الصندوق</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== نافذة الأسئلة (QUIZ MODAL) ==================== -->
+  <div id="quiz-modal" class="fixed inset-0 z-40 hidden bg-sky-900/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div class="bg-gradient-to-b from-white to-sky-50 w-full max-w-lg rounded-3xl border-4 border-amber-300 shadow-2xl overflow-hidden my-auto">
+      <div class="bg-gradient-to-l from-sky-500 to-blue-600 p-3.5 text-white flex items-center justify-between">
+        <button onclick="closeQuizModal()" class="w-10 h-10 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center font-black text-xl">
+          ✖
+        </button>
+        <div class="text-center">
+          <h3 id="quiz-island-title" class="font-black text-lg">جزيرة حرف الدال (د)</h3>
+          <div class="flex items-center justify-center gap-1.5 mt-1" id="quiz-dots"></div>
+        </div>
+        <div class="bg-amber-300 text-slate-900 font-black px-3 py-1 rounded-full text-sm">
+          <span id="quiz-step-num">1</span>/5
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 text-center">
+        <div class="inline-block bg-purple-100 text-purple-800 border border-purple-300 font-extrabold text-xs px-3 py-1 rounded-full" id="quiz-skill-tag">
+          صوت الحرف والصورة
+        </div>
+
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+          <p id="quiz-question-text" class="font-black text-xl sm:text-2xl text-slate-800 haraka-highlight">
+            اختار الصورة التي تبدأ بصوت (دُ)
+          </p>
+
+          <div id="quiz-visual-cue" onclick="speakCurrentQuestion(document.getElementById('speak-question-btn'))" class="cursor-pointer text-4xl sm:text-5xl font-black text-sky-700 py-2 bg-white rounded-xl border border-amber-200 shadow-inner haraka-highlight active:scale-95 transition">
+            دُ
+          </div>
+
+          <button id="speak-question-btn" onclick="speakCurrentQuestion(this)" class="btn-blue btn-3d inline-flex items-center gap-2 text-white font-black px-5 py-2 rounded-full text-base">
+            <span class="speak-btn-icon">🔊</span>
+            <span class="speak-btn-label">اسمع السؤال</span>
+          </button>
+        </div>
+
+        <div id="quiz-options-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1"></div>
+
+        <div id="quiz-feedback" class="hidden rounded-2xl p-3 font-black text-lg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إتمام الجزيرة ==================== -->
+  <div id="island-complete-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-amber-100 via-white to-amber-50 w-full max-w-md rounded-3xl border-4 border-amber-400 p-6 text-center space-y-4 shadow-2xl animate-pop">
+      <div class="text-6xl">🏆</div>
+      <h2 class="font-black text-2xl sm:text-3xl text-amber-600">مبروك يا بطل!</h2>
+      <p id="complete-island-msg" class="font-bold text-slate-700 text-base">
+        أتممت جزيرة حرف الدال بنجاح!
+      </p>
+
+      <div class="bg-white rounded-3xl p-4 border-4 border-dashed border-amber-400 space-y-1">
+        <span class="text-xs font-black text-rose-500">✨ استيكر جديد انضم لألبومك ✨</span>
+        <div id="unlocked-sticker-emoji" class="text-7xl py-2 animate-float">🐬</div>
+        <div id="unlocked-sticker-name" class="font-black text-xl text-slate-800">دلفين ذكي</div>
+      </div>
+
+      <div class="flex justify-center gap-3 font-black text-lg">
+        <span class="bg-amber-200 px-4 py-1.5 rounded-full">⭐ +30 نجمة</span>
+        <span class="bg-yellow-200 px-4 py-1.5 rounded-full">🪙 +50 عملة</span>
+      </div>
+
+      <button onclick="closeCompleteModal()" class="btn-green btn-3d w-full py-3.5 rounded-2xl text-white font-black text-xl">
+        كمّل المغامرة! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة عجلة الحظ ==================== -->
+  <div id="wheel-modal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl border-4 border-amber-400 p-5 text-center space-y-4 shadow-2xl relative">
+      <button onclick="closeWheelModal()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-slate-100 font-black text-slate-600">✖</button>
+      <h2 class="font-black text-2xl text-slate-800">🎡 عجلة الحظ اليومية</h2>
+      <p class="text-sm font-bold text-slate-600">لف العجلة واكسب عملات ذهبية تزيّن بيها بيتك!</p>
+
+      <div class="relative w-64 h-64 mx-auto my-2 flex items-center justify-center">
+        <div class="absolute -top-3 z-20 text-3xl drop-shadow">🔻</div>
+        <div id="wheel-spinner" class="w-60 h-60 rounded-full border-8 border-amber-400 shadow-xl relative overflow-hidden"
+             style="background: conic-gradient(#ff6b6b 0deg 60deg, #ffd93d 60deg 120deg, #6bcb77 120deg 180deg, #4d96ff 180deg 240deg, #b87cff 240deg 300deg, #ff9f43 300deg 360deg);">
+          <span class="absolute top-6 right-14 font-black text-white text-sm drop-shadow">+20 🪙</span>
+          <span class="absolute top-16 left-5 font-black text-slate-800 text-sm">+50 🪙</span>
+          <span class="absolute bottom-16 left-6 font-black text-white text-sm drop-shadow">+15 🪙</span>
+          <span class="absolute bottom-6 right-14 font-black text-white text-sm drop-shadow">+30 🪙</span>
+          <span class="absolute bottom-16 right-5 font-black text-white text-sm drop-shadow">+40 🪙</span>
+          <span class="absolute top-16 right-5 font-black text-white text-sm drop-shadow">+25 🪙</span>
+          <div class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-white border-4 border-amber-400 flex items-center justify-center text-2xl shadow">
+            🐥
+          </div>
+        </div>
+      </div>
+
+      <p id="wheel-result-text" class="font-black text-lg text-emerald-600 min-h-[28px]"></p>
+
+      <button id="spin-wheel-btn" onclick="spinLuckyWheel()" class="btn-gold btn-3d w-full py-3.5 rounded-2xl font-black text-xl text-slate-900">
+        لف العجلة الآن! 🎲
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة بيتي ومتجر الزينة ==================== -->
+  <div id="house-modal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-3xl border-4 border-orange-300 p-4 sm:p-5 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="font-black text-xl sm:text-2xl text-slate-800">🏠 بيت <span id="house-child-name">مينا</span> الجميل</h2>
+        <button onclick="closeHouseModal()" class="w-9 h-9 rounded-full bg-slate-100 font-black text-slate-600">✖</button>
+      </div>
+
+      <div class="bg-gradient-to-b from-sky-200 via-sky-100 to-amber-100 rounded-2xl p-4 border-2 border-sky-300 min-h-[150px] flex flex-col justify-between relative overflow-hidden">
+        <div class="flex justify-between items-start">
+          <span class="bg-white/80 text-xs font-extrabold px-2.5 py-1 rounded-full text-slate-700">غرفة الأبطال</span>
+          <span class="bg-yellow-300 text-slate-900 text-xs font-black px-3 py-1 rounded-full">رصيدك: <span id="house-coins">50</span> 🪙</span>
+        </div>
+
+        <div id="house-display-items" class="flex flex-wrap items-end justify-center gap-3 py-3 text-4xl sm:text-5xl min-h-[80px]">
+          <span class="animate-float">🐥</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-black text-base text-slate-700 mb-2">🛍️ اختار هدية تشتريها بالعملات:</h3>
+        <div id="house-shop-grid" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تعديل اسم الطفل ==================== -->
+  <div id="name-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-sky-300 p-5 text-center space-y-4 shadow-2xl">
+      <div class="text-5xl">🐥</div>
+      <h3 class="font-black text-xl text-slate-800">اكتب اسم البطل</h3>
+      <input id="name-input" type="text" maxlength="15" placeholder="مثلاً: مينا، لولو، آدم..." class="w-full text-center font-black text-xl border-2 border-sky-300 rounded-2xl py-2.5 px-4 focus:outline-none focus:border-sky-500" />
+      <div class="flex gap-2">
+        <button onclick="saveChildName()" class="btn-green btn-3d flex-1 py-2.5 rounded-2xl text-white font-black text-lg">حفظ ✅</button>
+        <button onclick="closeNameModal()" class="bg-slate-200 flex-1 py-2.5 rounded-2xl text-slate-700 font-black text-lg">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة الإعدادات ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-slate-300 p-5 text-center space-y-4 shadow-2xl">
+      <h3 class="font-black text-xl text-slate-800">⚙️ إعدادات اللعبة</h3>
+      <p class="text-xs font-bold text-slate-500">تطبيق مراجعة اللغة العربية KG1 — الحروف: د، ل، ت، خ، ن، س (بدون سكون)</p>
+      <button onclick="confirmResetProgress()" id="reset-btn" class="w-full py-3 rounded-2xl bg-rose-100 text-rose-700 border-2 border-rose-300 font-black text-base">
+        🔄 إعادة ضبط التقدم من البداية
+      </button>
+      <button onclick="closeSettingsModal()" class="btn-blue btn-3d w-full py-2.5 rounded-2xl text-white font-black text-base">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. بيانات المنهج الدراسي KG1 (6 حروف × 5 أسئلة = 30 سؤال)
+    // ==========================================
+    const ISLANDS_DATA = [
+      {
+        id: 'dal',
+        letter: 'د',
+        title: 'جزيرة حرف الدال (د)',
+        subtitle: 'دَ – دِ – دُ • أول ووسط وآخر الكلمة',
+        themeEmoji: '🐻',
+        sticker: { id: 'st_dal', emoji: '🐻', name: 'دُب لطيف', soundWord: 'دُب' },
+        questions: [
+          {
+            skill: 'صوت الحرف والصورة',
+            question: 'اختار الصورة التي تبدأ بصوت (دُ)',
+            visual: 'دُ',
+            speech: 'اختار الصورة التي تبدأ بصوت دُ',
+            options: [
+              { emoji: '🐻', label: 'دُب', correct: true },
+              { emoji: '🍎', label: 'تُفاح', correct: false },
+              { emoji: '🐟', label: 'سَمَكة', correct: false }
+            ]
+          },
+          {
+            skill: 'الحركات القصيرة',
+            question: 'ما صوت حرف الدال في كلمة (دِيك)؟',
+            visual: '🐓 دِيك',
+            speech: 'ما صوت حرف الدال في كلمة ديك؟',
+            options: [
+              { emoji: '⬇️', label: 'دِ', correct: true },
+              { emoji: '⬆️', label: 'دَ', correct: false },
+              { emoji: '🔄', label: 'دُ', correct: false }
+            ]
+          },
+          {
+            skill: 'إكمال الحرف الناقص',
+            question: 'أكمل الحرف الناقص في كلمة (ـَـجَاجَة)',
+            visual: '🐔 ــَـجَاجَة',
+            speech: 'أكمل الحرف الناقص في كلمة دجاجة',
+            options: [
+              { emoji: '✨', label: 'دَ', correct: true },
+              { emoji: '🌟', label: 'خَ', correct: false },
+              { emoji: '🎈', label: 'لَ', correct: false }
+            ]
+          },
+          {
+            skill: 'موضع الحرف في الكلمة',
+            question: 'أين يقع حرف (د) في كلمة (أَسَد)؟',
+            visual: '🦁 أَسَـد',
+            speech: 'أين يقع حرف الدال في كلمة أسد؟',
+            options: [
+              { emoji: '🏁', label: 'آخر الكلمة', correct: true },
+              { emoji: '🚀', label: 'أول الكلمة', correct: false },
+              { emoji: '🎯', label: 'وسط الكلمة', correct: false }
+            ]
+          },
+          {
+            skill: 'تمييز شكل الحرف',
+            question: 'اختار الكلمة التي بها حرف (د) في الوسط',
+            visual: '🔍 حرف الدال (ـد)',
+            speech: 'اختار الكلمة التي بها حرف الدال في الوسط',
+            options: [
+              { emoji: '🏫', label: 'مَدْرَسَة', correct: true },
+              { emoji: '🍋', label: 'لَيْمُون', correct: false },
+              { emoji: '🌴', label: 'نَخْلَة', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lam',
+        letter: 'ل',
+        title: 'جزيرة حرف اللام (ل)',
+        subtitle: 'لَ – لِ – لُ • أشكال حرف اللام',
+        themeEmoji: '🍋',
+        sticker: { id: 'st_lam', emoji: '🦁', name: 'أسد شجاع (لَيْث)', soundWord: 'لَيْمُون' },
+        questions: [
+          {
+            skill: 'صوت الحرف والصورة',
+            question: 'اختار الصورة التي تبدأ بصوت (لَ)',
+            visual: 'لَ',
+            speech: 'اختار الصورة التي تبدأ بصوت لَ',
+            options: [
+              { emoji: '🍋', label: 'لَيْمُون', correct: true },
+              { emoji: '🐊', label: 'تِمْسَاح', correct: false },
+              { emoji: '🐑', label: 'خَرُوف', correct: false }
+            ]
+          },
+          {
+            skill: 'الحركات القصيرة',
+            question: 'ما صوت حرف اللام في كلمة (لُعْبَة)؟',
+            visual: '🧸 لُعْبَة',
+            speech: 'ما صوت حرف اللام في كلمة لعبة؟',
+            options: [
+              { emoji: '🔄', label: 'لُ', correct: true },
+              { emoji: '⬇️', label: 'لِ', correct: false },
+              { emoji: '⬆️', label: 'لَ', correct: false }
+            ]
+          },
+          {
+            skill: 'أشكال الحرف في الكلمة',
+            question: 'كيف يُكتب حرف (ل) في أول كلمة (لِسَان)؟',
+            visual: '👅 ــِـسَان',
+            speech: 'كيف يكتب حرف اللام في أول كلمة لسان؟',
+            options: [
+              { emoji: '✏️', label: 'لِـ', correct: true },
+              { emoji: '✏️', label: 'ـل', correct: false },
+              { emoji: '✏️', label: 'ـلـ', correct: false }
+            ]
+          },
+          {
+            skill: 'إكمال الحرف الناقص',
+            question: 'أكمل الحرف الناقص في كلمة (قَـ ـَم)',
+            visual: '✏️ قَـ...ـم',
+            speech: 'أكمل الحرف الناقص في كلمة قلم',
+            options: [
+              { emoji: '🌟', label: 'ـلَـ', correct: true },
+              { emoji: '🌟', label: 'ـتَـ', correct: false },
+              { emoji: '🌟', label: 'ـنَـ', correct: false }
+            ]
+          },
+          {
+            skill: 'موضع الحرف في الكلمة',
+            question: 'أين يقع حرف (ل) في كلمة (جَمَل)؟',
+            visual: '🐪 جَمَل',
+            speech: 'أين يقع حرف اللام في كلمة جمل؟',
+            options: [
+              { emoji: '🏁', label: 'آخر الكلمة', correct: true },
+              { emoji: '🚀', label: 'أول الكلمة', correct: false },
+              { emoji: '🎯', label: 'وسط الكلمة', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'taa',
+        letter: 'ت',
+        title: 'جزيرة حرف التاء (ت)',
+        subtitle: 'تَ – تِ – تُ • التاء بنقطتين',
+        themeEmoji: '🍎',
+        sticker: { id: 'st_taa', emoji: '🐊', name: 'تِمْسَاح مرح', soundWord: 'تِمْسَاح' },
+        questions: [
+          {
+            skill: 'صوت الحرف والصورة',
+            question: 'اختار الصورة التي تبدأ بصوت (تُ)',
+            visual: 'تُ',
+            speech: 'اختار الصورة التي تبدأ بصوت تُ',
+            options: [
+              { emoji: '🍎', label: 'تُفَّاح', correct: true },
+              { emoji: '🐝', label: 'نَحْلَة', correct: false },
+              { emoji: '🐢', label: 'سُلَحْفَاة', correct: false }
+            ]
+          },
+          {
+            skill: 'الحركات القصيرة',
+            question: 'ما صوت حرف التاء في كلمة (تَاج)؟',
+            visual: '👑 تَاج',
+            speech: 'ما صوت حرف التاء في كلمة تاج؟',
+            options: [
+              { emoji: '⬆️', label: 'تَ', correct: true },
+              { emoji: '⬇️', label: 'تِ', correct: false },
+              { emoji: '🔄', label: 'تُ', correct: false }
+            ]
+          },
+          {
+            skill: 'إكمال الحرف الناقص',
+            question: 'أكمل الحرف الناقص في كلمة (ـِـمْسَاح)',
+            visual: '🐊 ــِـمْسَاح',
+            speech: 'أكمل الحرف الناقص في كلمة تمساح',
+            options: [
+              { emoji: '✨', label: 'تِـ', correct: true },
+              { emoji: '✨', label: 'نِـ', correct: false },
+              { emoji: '✨', label: 'سِـ', correct: false }
+            ]
+          },
+          {
+            skill: 'أشكال الحرف في الكلمة',
+            question: 'اختار حرف (ت) في وسط الكلمة',
+            visual: '📖 كِـتَـاب',
+            speech: 'اختار شكل حرف التاء في وسط كلمة كتاب',
+            options: [
+              { emoji: '✅', label: 'ـتـ', correct: true },
+              { emoji: '❌', label: 'تـ', correct: false },
+              { emoji: '❌', label: 'ت', correct: false }
+            ]
+          },
+          {
+            skill: 'موضع الحرف في الكلمة',
+            question: 'أين يقع حرف (ت) في كلمة (بَيْت)؟',
+            visual: '🏠 بَيْت',
+            speech: 'أين يقع حرف التاء في كلمة بيت؟',
+            options: [
+              { emoji: '🏁', label: 'آخر الكلمة', correct: true },
+              { emoji: '🚀', label: 'أول الكلمة', correct: false },
+              { emoji: '🎯', label: 'وسط الكلمة', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'khaa',
+        letter: 'خ',
+        title: 'جزيرة حرف الخاء (خ)',
+        subtitle: 'خَ – خِ – خُ • النقطة فوق رأسه',
+        themeEmoji: '🐑',
+        sticker: { id: 'st_khaa', emoji: '🐑', name: 'خَرُوف أبيض', soundWord: 'خَرُوف' },
+        questions: [
+          {
+            skill: 'صوت الحرف والصورة',
+            question: 'اختار الصورة التي تبدأ بصوت (خَ)',
+            visual: 'خَ',
+            speech: 'اختار الصورة التي تبدأ بصوت خَ',
+            options: [
+              { emoji: '🐑', label: 'خَرُوف', correct: true },
+              { emoji: '🐻', label: 'دُب', correct: false },
+              { emoji: '⭐', label: 'نَجْمَة', correct: false }
+            ]
+          },
+          {
+            skill: 'الحركات القصيرة',
+            question: 'ما صوت حرف الخاء في كلمة (خُبْز)؟',
+            visual: '🍞 خُبْز',
+            speech: 'ما صوت حرف الخاء في كلمة خبز؟',
+            options: [
+              { emoji: '🔄', label: 'خُ', correct: true },
+              { emoji: '⬆️', label: 'خَ', correct: false },
+              { emoji: '⬇️', label: 'خِ', correct: false }
+            ]
+          },
+          {
+            skill: 'إكمال الحرف الناقص',
+            question: 'أكمل الحرف الناقص في كلمة (ـِـيَار)',
+            visual: '🥒 ــِـيَار',
+            speech: 'أكمل الحرف الناقص في كلمة خيار',
+            options: [
+              { emoji: '🌟', label: 'خِـ', correct: true },
+              { emoji: '🌟', label: 'دِ', correct: false },
+              { emoji: '🌟', label: 'لِـ', correct: false }
+            ]
+          },
+          {
+            skill: 'أشكال الحرف في الكلمة',
+            question: 'كيف يُكتب حرف (خ) في وسط كلمة (نَخْلَة)؟',
+            visual: '🌴 نَـ...ـلَة',
+            speech: 'كيف يكتب حرف الخاء في وسط كلمة نخلة؟',
+            options: [
+              { emoji: '✏️', label: 'ـخـ', correct: true },
+              { emoji: '✏️', label: 'خ', correct: false },
+              { emoji: '✏️', label: 'خـ', correct: false }
+            ]
+          },
+          {
+            skill: 'موضع الحرف في الكلمة',
+            question: 'أين يقع حرف (خ) في كلمة (بِطِّيخ)؟',
+            visual: '🍉 بِطِّيخ',
+            speech: 'أين يقع حرف الخاء في كلمة بطيخ؟',
+            options: [
+              { emoji: '🏁', label: 'آخر الكلمة', correct: true },
+              { emoji: '🚀', label: 'أول الكلمة', correct: false },
+              { emoji: '🎯', label: 'وسط الكلمة', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'noon',
+        letter: 'ن',
+        title: 'جزيرة حرف النون (ن)',
+        subtitle: 'نَ – نِ – نُ • طبق وبداخله نقطة',
+        themeEmoji: '🐝',
+        sticker: { id: 'st_noon', emoji: '🐝', name: 'نَحْلَة نشيطة', soundWord: 'نَحْلَة' },
+        questions: [
+          {
+            skill: 'صوت الحرف والصورة',
+            question: 'اختار الصورة التي تبدأ بصوت (نَ)',
+            visual: 'نَ',
+            speech: 'اختار الصورة التي تبدأ بصوت نَ',
+            options: [
+              { emoji: '🐝', label: 'نَحْلَة', correct: true },
+              { emoji: '🐟', label: 'سَمَكة', correct: false },
+              { emoji: '🍎', label: 'تُفَّاح', correct: false }
+            ]
+          },
+          {
+            skill: 'الحركات القصيرة',
+            question: 'ما صوت حرف النون في كلمة (نُجُوم)؟',
+            visual: '✨ نُجُوم',
+            speech: 'ما صوت حرف النون في كلمة نجوم؟',
+            options: [
+              { emoji: '🔄', label: 'نُ', correct: true },
+              { emoji: '⬆️', label: 'نَ', correct: false },
+              { emoji: '⬇️', label: 'نِ', correct: false }
+            ]
+          },
+          {
+            skill: 'إكمال الحرف الناقص',
+            question: 'أكمل الحرف الناقص في كلمة (ـِـمْر)',
+            visual: '🐯 ــِـمْر',
+            speech: 'أكمل الحرف الناقص في كلمة نمر',
+            options: [
+              { emoji: '✨', label: 'نِـ', correct: true },
+              { emoji: '✨', label: 'تِـ', correct: false },
+              { emoji: '✨', label: 'خِـ', correct: false }
+            ]
+          },
+          {
+            skill: 'أشكال الحرف في الكلمة',
+            question: 'اختار حرف (ن) في وسط كلمة (عِنَب)',
+            visual: '🍇 عِـ...ـب',
+            speech: 'اختار شكل حرف النون في وسط كلمة عنب',
+            options: [
+              { emoji: '✅', label: 'ـنـ', correct: true },
+              { emoji: '❌', label: 'ن', correct: false },
+              { emoji: '❌', label: 'نـ', correct: false }
+            ]
+          },
+          {
+            skill: 'موضع الحرف في الكلمة',
+            question: 'أين يقع حرف (ن) في كلمة (لَبَن)؟',
+            visual: '🥛 لَبَن',
+            speech: 'أين يقع حرف النون في كلمة لبن؟',
+            options: [
+              { emoji: '🏁', label: 'آخر الكلمة', correct: true },
+              { emoji: '🚀', label: 'أول الكلمة', correct: false },
+              { emoji: '🎯', label: 'وسط الكلمة', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'seen',
+        letter: 'س',
+        title: 'جزيرة حرف السين (س)',
+        subtitle: 'سَ – سِ – سُ • ثلاث أسنان جميلة',
+        themeEmoji: '🐟',
+        sticker: { id: 'st_seen', emoji: '🐢', name: 'سُلَحْفَاة ذكية', soundWord: 'سُلَحْفَاة' },
+        questions: [
+          {
+            skill: 'صوت الحرف والصورة',
+            question: 'اختار الصورة التي تبدأ بصوت (سَ)',
+            visual: 'سَ',
+            speech: 'اختار الصورة التي تبدأ بصوت سَ',
+            options: [
+              { emoji: '🐟', label: 'سَمَكَة', correct: true },
+              { emoji: '🍋', label: 'لَيْمُون', correct: false },
+              { emoji: '🐑', label: 'خَرُوف', correct: false }
+            ]
+          },
+          {
+            skill: 'الحركات القصيرة',
+            question: 'ما صوت حرف السين في كلمة (سُلَحْفَاة)؟',
+            visual: '🐢 سُلَحْفَاة',
+            speech: 'ما صوت حرف السين في كلمة سلحفاة؟',
+            options: [
+              { emoji: '🔄', label: 'سُ', correct: true },
+              { emoji: '⬆️', label: 'سَ', correct: false },
+              { emoji: '⬇️', label: 'سِ', correct: false }
+            ]
+          },
+          {
+            skill: 'إكمال الحرف الناقص',
+            question: 'أكمل الحرف الناقص في كلمة (ـِـتَارَة)',
+            visual: '🪟 ــِـتَارَة',
+            speech: 'أكمل الحرف الناقص في كلمة ستارة',
+            options: [
+              { emoji: '🌟', label: 'سِـ', correct: true },
+              { emoji: '🌟', label: 'دِ', correct: false },
+              { emoji: '🌟', label: 'نِـ', correct: false }
+            ]
+          },
+          {
+            skill: 'أشكال الحرف في الكلمة',
+            question: 'اختار حرف (س) في وسط كلمة (أَسَد)',
+            visual: '🦁 أَ...د',
+            speech: 'اختار شكل حرف السين في وسط كلمة أسد',
+            options: [
+              { emoji: '✅', label: 'ـسـ', correct: true },
+              { emoji: '❌', label: 'س', correct: false },
+              { emoji: '❌', label: 'ـس', correct: false }
+            ]
+          },
+          {
+            skill: 'موضع الحرف في الكلمة',
+            question: 'أين يقع حرف (س) في كلمة (شَمْس)؟',
+            visual: '☀️ شَمْس',
+            speech: 'أين يقع حرف السين في كلمة شمس؟',
+            options: [
+              { emoji: '🏁', label: 'آخر الكلمة', correct: true },
+              { emoji: '🚀', label: 'أول الكلمة', correct: false },
+              { emoji: '🎯', label: 'وسط الكلمة', correct: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const HOUSE_ITEMS = [
+      { id: 'plant', emoji: '🪴', name: 'نبتة خضراء', cost: 25 },
+      { id: 'teddy', emoji: '🧸', name: 'دبدوب لطيف', cost: 40 },
+      { id: 'ball', emoji: '⚽', name: 'كرة ملونة', cost: 35 },
+      { id: 'books', emoji: '📚', name: 'مكتبة قصص', cost: 50 },
+      { id: 'rocket', emoji: '🚀', name: 'صاروخ الفضاء', cost: 70 },
+      { id: 'crown', emoji: '👑', name: 'تاج البطل', cost: 100 }
+    ];
+
+    // ==========================================
+    // 2. إدارة حالة التطبيق والتخزين الآمن
+    // ==========================================
+    const STORAGE_KEY = 'kg1_arabic_adventure_v2';
+    const defaultState = {
+      childName: 'مينا',
+      stars: 0,
+      coins: 50,
+      soundEnabled: true,
+      missionCorrect: 0,
+      missionRewarded: false,
+      totalCorrect: 0,
+      islandProgress: { dal: 0, lam: 0, taa: 0, khaa: 0, noon: 0, seen: 0 },
+      unlockedStickers: [],
+      ownedHouseItems: ['plant'],
+      lastChestDate: '',
+      lastWheelDate: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          islandProgress: { ...defaultState.islandProgress, ...(parsed.islandProgress || {}) }
+        };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateUI();
+    }
+
+    // ==========================================
+    // 3. محرك الصوت والنطق الآمن بدون روابط خارجية
+    // ==========================================
+    let audioCtx = null;
+    let activeSpeakBtn = null;
+    let speakTimer = null;
+
+    function getAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+      return audioCtx;
+    }
+
+    function unlockAudio() {
+      getAudioContext();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+      document.removeEventListener('touchstart', unlockAudio);
+      document.removeEventListener('click', unlockAudio);
+    }
+    document.addEventListener('touchstart', unlockAudio, { passive: true });
+    document.addEventListener('click', unlockAudio, { passive: true });
+
+    function playTone(freq, type = 'sine', duration = 0.2, delay = 0, gainVal = 0.18) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playPopSound() {
+      playTone(620, 'sine', 0.09, 0, 0.14);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.15, 0, 0.18);
+      playTone(659.25, 'triangle', 0.15, 0.1, 0.18);
+      playTone(783.99, 'triangle', 0.25, 0.2, 0.18);
+      playTone(1046.5, 'sine', 0.32, 0.32, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(280, 'sine', 0.16, 0, 0.14);
+      playTone(220, 'sine', 0.22, 0.14, 0.14);
+    }
+
+    function playCoinSound() {
+      playTone(987.77, 'sine', 0.1, 0, 0.15);
+      playTone(1318.5, 'sine', 0.25, 0.08, 0.15);
+    }
+
+    function playFanfareSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      notes.forEach((n, idx) => {
+        playTone(n, 'triangle', 0.22, idx * 0.13, 0.2);
+      });
+    }
+
+    function resetSpeakBtn(btn) {
+      if (!btn) return;
+      btn.classList.remove('is-speaking');
+      const label = btn.querySelector('.speak-btn-label');
+      const icon = btn.querySelector('.speak-btn-icon');
+      if (label && btn.dataset.origLabel) label.textContent = btn.dataset.origLabel;
+      if (icon) icon.textContent = '🔊';
+    }
+
+    function setSpeakingBtn(btn, active) {
+      if (activeSpeakBtn && activeSpeakBtn !== btn) {
+        resetSpeakBtn(activeSpeakBtn);
+      }
+      if (!btn) return;
+      if (active) {
+        activeSpeakBtn = btn;
+        btn.classList.add('is-speaking');
+        const label = btn.querySelector('.speak-btn-label');
+        const icon = btn.querySelector('.speak-btn-icon');
+        if (label) {
+          if (!btn.dataset.origLabel) btn.dataset.origLabel = label.textContent;
+          label.textContent = 'جاري النطق...';
+        }
+        if (icon) icon.textContent = '🗣️';
+      } else {
+        resetSpeakBtn(btn);
+        if (activeSpeakBtn === btn) activeSpeakBtn = null;
+      }
+    }
+
+    function speakArabic(text, btnElement = null) {
+      if (!state.soundEnabled || !text) return;
+      getAudioContext();
+      playPopSound();
+
+      if (speakTimer) clearTimeout(speakTimer);
+      setSpeakingBtn(btnElement, true);
+
+      let spokeViaWebSpeech = false;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const clean = text.replace(/[^\u0600-\u06FF0-9\s؟!،.]/g, '').trim();
+          const utter = new SpeechSynthesisUtterance(clean);
+          const voices = window.speechSynthesis.getVoices();
+          const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+          if (arVoice) utter.voice = arVoice;
+          utter.lang = 'ar-SA';
+          utter.rate = 0.88;
+          utter.pitch = 1.1;
+
+          utter.onend = () => {
+            clearTimeout(speakTimer);
+            setSpeakingBtn(btnElement, false);
+          };
+          utter.onerror = () => {
+            clearTimeout(speakTimer);
+            setSpeakingBtn(btnElement, false);
+          };
+
+          window.speechSynthesis.speak(utter);
+          spokeViaWebSpeech = true;
+        }
+      } catch (e) {
+        spokeViaWebSpeech = false;
+      }
+
+      speakTimer = setTimeout(() => {
+        setSpeakingBtn(btnElement, false);
+      }, spokeViaWebSpeech ? 2800 : 1200);
+    }
+
+    function toggleSound(btn) {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      if (state.soundEnabled) {
+        playCoinSound();
+        speakArabic('أهلاً يا بطل! هيا نلعب مع الحروف!', btn);
+      } else {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    // ==========================================
+    // 4. تحديث واجهة المستخدم (UI Rendering)
+    // ==========================================
+    function updateUI() {
+      document.getElementById('child-name-display').textContent = state.childName;
+      document.getElementById('welcome-child-name').textContent = state.childName;
+      document.getElementById('house-child-name').textContent = state.childName;
+      document.getElementById('stars-count').textContent = state.stars;
+      document.getElementById('coins-count').textContent = state.coins;
+      document.getElementById('house-coins').textContent = state.coins;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      const missionVal = Math.min(state.missionCorrect, 5);
+      document.getElementById('mission-counter').textContent = `${missionVal}/5`;
+      document.getElementById('mission-bar').style.width = `${(missionVal / 5) * 100}%`;
+
+      document.getElementById('album-badge').textContent = state.unlockedStickers.length;
+      const todayStr = new Date().toDateString();
+      const chestReady = state.lastChestDate !== todayStr;
+      document.getElementById('box-badge').textContent = chestReady ? '1' : '0';
+      document.getElementById('box-badge').classList.toggle('hidden', !chestReady);
+
+      const wheelReady = state.lastWheelDate !== todayStr;
+      document.getElementById('wheel-badge').classList.toggle('hidden', !wheelReady);
+
+      document.getElementById('stat-correct').textContent = state.totalCorrect;
+      document.getElementById('stat-stickers').textContent = `${state.unlockedStickers.length} / 6`;
+
+      renderIslands();
+      renderAlbum();
+      renderLeaderboard();
+      renderHouse();
+    }
+
+    function renderIslands() {
+      const container = document.getElementById('islands-container');
+      container.innerHTML = '';
+      let totalCompletedStages = 0;
+
+      ISLANDS_DATA.forEach((island, index) => {
+        const done = state.islandProgress[island.id] || 0;
+        totalCompletedStages += done;
+        const isCompleted = done >= 5;
+        const alignClass = index % 2 === 0 ? 'mr-0 ml-auto' : 'ml-0 mr-auto';
+
+        const islandHTML = `
+          <div class="relative flex flex-col items-center">
+            ${index > 0 ? '<div class="h-6 border-r-4 border-dashed border-white/70 -mt-5 mb-1"></div>' : ''}
+            <button onclick="startIslandQuiz('${island.id}')" class="btn-3d group w-full sm:w-[90%] ${alignClass} bg-white rounded-3xl p-3.5 shadow-xl border-4 ${isCompleted ? 'border-amber-400' : 'border-sky-200'} flex items-center gap-3.5 text-right transition">
+              <div class="relative w-20 h-20 rounded-full bg-gradient-to-b from-emerald-300 to-emerald-500 border-4 border-amber-200 flex flex-col items-center justify-center shrink-0 shadow-inner">
+                <span class="text-3xl font-black text-white drop-shadow">${island.letter}</span>
+                <span class="text-lg -mt-1">${island.themeEmoji}</span>
+                ${isCompleted ? '<span class="absolute -top-2 -right-2 text-2xl drop-shadow">🏆</span>' : ''}
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <h4 class="font-black text-slate-800 text-base sm:text-lg truncate">${island.title}</h4>
+                  <span class="text-xs font-black px-2 py-0.5 rounded-full ${isCompleted ? 'bg-amber-300 text-slate-900' : 'bg-sky-100 text-sky-700'}">
+                    ${done}/5
+                  </span>
+                </div>
+                <p class="text-xs font-bold text-slate-500 mt-0.5 truncate">${island.subtitle}</p>
+                <div class="w-full h-3 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                  <div class="h-full bg-gradient-to-l from-amber-400 to-yellow-500 rounded-full transition-all duration-500" style="width: ${(done / 5) * 100}%"></div>
+                </div>
+              </div>
+            </button>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', islandHTML);
+      });
+
+      document.getElementById('total-stages-badge').textContent = `${totalCompletedStages} / 30 مرحلة`;
+    }
+
+    function renderAlbum() {
+      const grid = document.getElementById('stickers-grid');
+      grid.innerHTML = '';
+
+      ISLANDS_DATA.forEach(island => {
+        const st = island.sticker;
+        const unlocked = state.unlockedStickers.includes(st.id);
+
+        const card = `
+          <div onclick="${unlocked ? `celebrateSticker('${st.soundWord}')` : `speakArabic('خلّص ${island.title} عشان تفتح الاستيكر ده')`}"
+               class="cursor-pointer rounded-3xl p-4 text-center border-4 transition active:scale-95 ${unlocked ? 'bg-gradient-to-b from-amber-50 to-yellow-100 border-amber-400 shadow-lg' : 'bg-white/70 border-slate-300 opacity-80'}">
+            <div class="text-6xl py-2 ${unlocked ? 'animate-float' : 'grayscale opacity-35'}">
+              ${st.emoji}
+            </div>
+            <h4 class="font-black text-base text-slate-800 mt-1">${unlocked ? st.name : 'استيكر مقفول 🔒'}</h4>
+            <p class="text-xs font-bold text-slate-500 mt-0.5">${unlocked ? 'اضغط لسماع الصوت 🔊' : island.title}</p>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    function celebrateSticker(word) {
+      playCorrectSound();
+      speakArabic(word);
+      launchConfetti();
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboard-list');
+      const competitors = [
+        { name: state.childName + ' (أنت)', stars: state.stars, avatar: '🐥', isUser: true },
+        { name: 'لولو البطلة', stars: 145, avatar: '🐰', isUser: false },
+        { name: 'تيمو الذكي', stars: 110, avatar: '🐻', isUser: false },
+        { name: 'سوسو الجميلة', stars: 85, avatar: '🐱', isUser: false },
+        { name: 'آدم المغامر', stars: 60, avatar: '🦁', isUser: false }
+      ].sort((a, b) => b.stars - a.stars);
+
+      list.innerHTML = '';
+      competitors.forEach((player, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const row = `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 ${player.isUser ? 'bg-amber-100 border-amber-400 shadow-md' : 'bg-white border-sky-100'}">
+            <div class="flex items-center gap-3">
+              <span class="font-black text-xl w-8 text-center">${medal}</span>
+              <span class="text-3xl">${player.avatar}</span>
+              <span class="font-black text-base text-slate-800">${player.name}</span>
+            </div>
+            <div class="flex items-center gap-1 bg-white px-3 py-1 rounded-full border border-amber-300 font-black text-slate-800">
+              <span>⭐</span>
+              <span>${player.stars}</span>
+            </div>
+          </div>
+        `;
+        list.insertAdjacentHTML('beforeend', row);
+      });
+    }
+
+    // ==========================================
+    // 5. منطق الأسئلة التفاعلية
+    // ==========================================
+    let currentIsland = null;
+    let currentQuestionIndex = 0;
+    let isAnswering = false;
+
+    function startIslandQuiz(islandId) {
+      getAudioContext();
+      playPopSound();
+      currentIsland = ISLANDS_DATA.find(i => i.id === islandId);
+      if (!currentIsland) return;
+
+      const savedProgress = state.islandProgress[islandId] || 0;
+      currentQuestionIndex = savedProgress >= 5 ? 0 : savedProgress;
+      isAnswering = false;
+
+      document.getElementById('quiz-island-title').textContent = currentIsland.title;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentIsland.questions[currentQuestionIndex];
+      isAnswering = false;
+
+      document.getElementById('quiz-step-num').textContent = currentQuestionIndex + 1;
+      const dotsContainer = document.getElementById('quiz-dots');
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const dotClass = i < currentQuestionIndex ? 'bg-amber-300 w-4' : i === currentQuestionIndex ? 'bg-white w-6' : 'bg-white/40 w-3';
+        dotsContainer.insertAdjacentHTML('beforeend', `<span class="h-2.5 rounded-full transition-all ${dotClass}"></span>`);
+      }
+
+      document.getElementById('quiz-skill-tag').textContent = q.skill;
+      document.getElementById('quiz-question-text').textContent = q.question;
+      document.getElementById('quiz-visual-cue').textContent = q.visual;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      optionsGrid.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-3d bg-white hover:bg-sky-50 border-4 border-sky-300 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 shadow-md transition min-h-[115px]';
+        btn.innerHTML = `
+          <span class="text-3xl sm:text-4xl">${opt.emoji}</span>
+          <span class="font-black text-lg sm:text-xl text-slate-800 haraka-highlight">${opt.label}</span>
+        `;
+        btn.onclick = () => handleOptionSelect(btn, opt);
+        optionsGrid.appendChild(btn);
+      });
+
+      setTimeout(() => {
+        speakArabic(q.speech, document.getElementById('speak-question-btn'));
+      }, 180);
+    }
+
+    function speakCurrentQuestion(btnElement = null) {
+      if (!currentIsland) return;
+      const q = currentIsland.questions[currentQuestionIndex];
+      speakArabic(q.speech, btnElement || document.getElementById('speak-question-btn'));
+    }
+
+    function handleOptionSelect(btnElement, option) {
+      if (isAnswering) return;
+      const feedbackEl = document.getElementById('quiz-feedback');
+
+      if (option.correct) {
+        isAnswering = true;
+        playCorrectSound();
+        btnElement.classList.remove('border-sky-300', 'bg-white');
+        btnElement.classList.add('border-emerald-500', 'bg-emerald-100', 'animate-pop');
+
+        const cheers = ['أحسنت يا بطل! 🌟', 'ممتاز جداً! 👏', 'رائع يا شاطر! 🎉', 'إجابة صحيحة! ⭐'];
+        const cheerMsg = cheers[Math.floor(Math.random() * cheers.length)];
+
+        feedbackEl.textContent = `${cheerMsg} (+10 ⭐ و +20 🪙)`;
+        feedbackEl.className = 'rounded-2xl p-3 font-black text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-400 animate-pop';
+        feedbackEl.classList.remove('hidden');
+
+        speakArabic(cheerMsg);
+
+        state.stars += 10;
+        state.coins += 20;
+        state.totalCorrect += 1;
+        state.missionCorrect += 1;
+
+        if (state.missionCorrect >= 5 && !state.missionRewarded) {
+          state.missionRewarded = true;
+          state.coins += 50;
+          setTimeout(() => playCoinSound(), 400);
+        }
+
+        const currentSaved = state.islandProgress[currentIsland.id] || 0;
+        if (currentQuestionIndex + 1 > currentSaved) {
+          state.islandProgress[currentIsland.id] = currentQuestionIndex + 1;
+        }
+
+        saveState();
+
+        setTimeout(() => {
+          if (currentQuestionIndex < 4) {
+            currentQuestionIndex++;
+            renderQuestion();
+          } else {
+            finishIsland();
+          }
+        }, 1250);
+      } else {
+        playWrongSound();
+        btnElement.classList.remove('border-sky-300', 'bg-white');
+        btnElement.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
+
+        feedbackEl.textContent = 'حاول تاني يا بطل، أنت تقدر! 💪';
+        feedbackEl.className = 'rounded-2xl p-3 font-black text-base bg-rose-100 text-rose-800 border-2 border-rose-300';
+        feedbackEl.classList.remove('hidden');
+
+        speakArabic('حاول تاني يا بطل');
+        setTimeout(() => {
+          btnElement.classList.remove('animate-shake');
+        }, 500);
+      }
+    }
+
+    function finishIsland() {
+      closeQuizModal();
+      playFanfareSound();
+      launchConfetti();
+
+      state.stars += 30;
+      state.coins += 50;
+
+      const sticker = currentIsland.sticker;
+      if (!state.unlockedStickers.includes(sticker.id)) {
+        state.unlockedStickers.push(sticker.id);
+      }
+      saveState();
+
+      document.getElementById('complete-island-msg').textContent = `أتممت ${currentIsland.title} بنجاح!`;
+      document.getElementById('unlocked-sticker-emoji').textContent = sticker.emoji;
+      document.getElementById('unlocked-sticker-name').textContent = sticker.name;
+      document.getElementById('island-complete-modal').classList.remove('hidden');
+
+      speakArabic(`مبروك يا ${state.childName}! فتحت استيكر ${sticker.name}`);
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quiz-modal').classList.add('hidden');
+    }
+
+    function closeCompleteModal() {
+      document.getElementById('island-complete-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 6. عجلة الحظ
+    // ==========================================
+    let currentRotation = 0;
+
+    function openWheelModal() {
+      playPopSound();
+      document.getElementById('wheel-result-text').textContent = '';
+      document.getElementById('wheel-modal').classList.remove('hidden');
+    }
+
+    function closeWheelModal() {
+      document.getElementById('wheel-modal').classList.add('hidden');
+    }
+
+    function spinLuckyWheel() {
+      const btn = document.getElementById('spin-wheel-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const prizes = [20, 25, 40, 30, 15, 50];
+      const randomIndex = Math.floor(Math.random() * prizes.length);
+      const prizeCoins = prizes[randomIndex];
+
+      const extraSpins = 360 * 5;
+      const targetAngle = extraSpins + (randomIndex * 60) + 30;
+      currentRotation += targetAngle;
+
+      const spinner = document.getElementById('wheel-spinner');
+      spinner.style.transform = `rotate(${currentRotation}deg)`;
+
+      // صوت تكات العجلة أثناء الدوران
+      for (let i = 0; i < 12; i++) {
+        playTone(450 + (i * 25), 'sine', 0.05, i * 0.25, 0.12);
+      }
+
+      setTimeout(() => {
+        playCoinSound();
+        launchConfetti();
+        state.coins += prizeCoins;
+        state.lastWheelDate = new Date().toDateString();
+        saveState();
+
+        const resText = `🎉 مبروك! كسبت +${prizeCoins} عملة ذهبية! 🪙`;
+        document.getElementById('wheel-result-text').textContent = resText;
+        speakArabic(`مبروك كسبت ${prizeCoins} عملة ذهبية`);
+
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }, 4100);
+    }
+
+    // ==========================================
+    // 7. بيتي ومتجر الزينة
+    // ==========================================
+    function openHouseModal() {
+      playPopSound();
+      renderHouse();
+      document.getElementById('house-modal').classList.remove('hidden');
+    }
+
+    function closeHouseModal() {
+      document.getElementById('house-modal').classList.add('hidden');
+    }
+
+    function renderHouse() {
+      const display = document.getElementById('house-display-items');
+      const shop = document.getElementById('house-shop-grid');
+      if (!display || !shop) return;
+
+      display.innerHTML = '<span class="animate-float">🐥</span>';
+      state.ownedHouseItems.forEach(itemId => {
+        const item = HOUSE_ITEMS.find(i => i.id === itemId);
+        if (item) {
+          display.insertAdjacentHTML('beforeend', `<span class="drop-shadow-md">${item.emoji}</span>`);
+        }
+      });
+
+      shop.innerHTML = '';
+      HOUSE_ITEMS.forEach(item => {
+        const owned = state.ownedHouseItems.includes(item.id);
+        const btn = `
+          <button onclick="buyHouseItem('${item.id}')" class="btn-3d rounded-2xl p-2.5 border-2 text-center flex flex-col items-center justify-between ${owned ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+            <span class="text-3xl">${item.emoji}</span>
+            <span class="font-extrabold text-xs text-slate-800 mt-1">${item.name}</span>
+            <span class="mt-1.5 text-xs font-black px-2.5 py-0.5 rounded-full ${owned ? 'bg-emerald-200 text-emerald-800' : 'bg-yellow-300 text-slate-900'}">
+              ${owned ? 'في بيتك ✅' : `${item.cost} 🪙`}
+            </span>
+          </button>
+        `;
+        shop.insertAdjacentHTML('beforeend', btn);
+      });
+    }
+
+    function buyHouseItem(itemId) {
+      const item = HOUSE_ITEMS.find(i => i.id === itemId);
+      if (!item || state.ownedHouseItems.includes(itemId)) return;
+
+      if (state.coins >= item.cost) {
+        state.coins -= item.cost;
+        state.ownedHouseItems.push(itemId);
+        playCoinSound();
+        speakArabic(`جميل! اشتريت ${item.name}`);
+        saveState();
+      } else {
+        playWrongSound();
+        speakArabic('محتاج عملات أكتر يا بطل، حل أسئلة واكسب عملات');
+      }
+    }
+
+    // ==========================================
+    // 8. صندوق الجوائز والتنقل والإعدادات
+    // ==========================================
+    function claimDailyChest() {
+      const todayStr = new Date().toDateString();
+      if (state.lastChestDate === todayStr) {
+        speakArabic('فتحت صندوق النهاردة خلاص، تعالى بكرة لهدية جديدة');
+        return;
+      }
+
+      state.lastChestDate = todayStr;
+      state.coins += 40;
+      state.stars += 15;
+      playFanfareSound();
+      launchConfetti();
+      saveState();
+
+      document.getElementById('daily-chest-status').textContent = '🎉 تم فتح هدية اليوم! ارجع بكرة لهدية جديدة!';
+      document.getElementById('open-chest-btn').textContent = 'تم استلام هدية اليوم ✅';
+      speakArabic('مبروك هديتك اليومية يا بطل');
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['map', 'friends', 'album', 'box'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          navBtn.classList.add('bg-amber-300', 'text-slate-900');
+          navBtn.classList.remove('text-slate-600');
+        } else {
+          navBtn.classList.remove('bg-amber-300', 'text-slate-900');
+          navBtn.classList.add('text-slate-600');
+        }
+      });
+      playPopSound();
+    }
+
+    function openNameModal() {
+      playPopSound();
+      document.getElementById('name-input').value = state.childName;
+      document.getElementById('name-modal').classList.remove('hidden');
+    }
+
+    function closeNameModal() {
+      document.getElementById('name-modal').classList.add('hidden');
+    }
+
+    function saveChildName() {
+      const val = document.getElementById('name-input').value.trim();
+      if (val) {
+        state.childName = val;
+        saveState();
+        speakArabic(`أهلاً يا ${val}`);
+      }
+      closeNameModal();
+    }
+
+    function openSettingsModal() {
+      playPopSound();
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    let resetConfirmStep = false;
+    function confirmResetProgress() {
+      const btn = document.getElementById('reset-btn');
+      if (!resetConfirmStep) {
+        resetConfirmStep = true;
+        btn.textContent = '⚠️ اضغط تاني للتأكيد ومسح النقاط';
+        setTimeout(() => {
+          resetConfirmStep = false;
+          btn.textContent = '🔄 إعادة ضبط التقدم من البداية';
+        }, 3500);
+      } else {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultState));
+        resetConfirmStep = false;
+        saveState();
+        closeSettingsModal();
+      }
+    }
+
+    // ==========================================
+    // 9. تأثير القصاصات الملونة (Confetti)
+    // ==========================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#b87cff', '#ff9f43'];
+
+      for (let i = 0; i < 75; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 150,
+          w: 8 + Math.random() * 8,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 3 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3,
+          rot: Math.random() * 360
+        });
+      }
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateUI();
+      const todayStr = new Date().toDateString();
+      if (state.lastChestDate === todayStr) {
+        document.getElementById('daily-chest-status').textContent = '🎉 تم فتح هدية اليوم! ارجع بكرة لهدية جديدة!';
+        document.getElementById('open-chest-btn').textContent = 'تم استلام هدية اليوم ✅';
+      }
+    });
+  </script>
+</body>
+</html>
