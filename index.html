@@ -122,14 +122,19 @@
   </style>
 </head>
 <body class="polka-bg text-slate-800 pb-28">
+
+  <!-- Confetti canvas overlay -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
+  <!-- Sticky Top Header -->
   <header class="sticky top-0 z-30 bg-gradient-to-b from-[#2ca3f5] to-[#4ab5ff] px-3 py-2.5 shadow-md border-b-2 border-white/40">
     <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
       <button onclick="openNameModal()" class="flex items-center gap-2 bg-white/25 hover:bg-white/35 backdrop-blur-sm border-2 border-white/60 rounded-full py-1 pl-3 pr-1.5 text-white transition active:scale-95">
-        <div class="w-9 h-9 rounded-full bg-amber-300 border-2 border-white flex items-center justify-center text-xl shadow-inner">🐥</div>
+        <div class="w-9 h-9 rounded-full bg-amber-300 border-2 border-white flex items-center justify-center text-xl shadow-inner">
+          🐥
+        </div>
         <span id="child-name-display" class="font-extrabold text-base sm:text-lg truncate max-w-[95px]">مينا</span>
-        <span class="text-xs bg-white/30 rounded-full px-1.5 py-0.5">✏️</span>
+        <span class="text-xs bg-white/30 rounded-full px-1.5 py-0.5" title="تعديل الاسم">✏️</span>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
@@ -143,18 +148,21 @@
           <span id="coins-count" class="font-black text-slate-800 text-sm sm:text-base">50</span>
         </div>
 
-        <button onclick="toggleSound(this)" id="sound-toggle-btn" class="h-9 px-2.5 rounded-full bg-white/30 border-2 border-white/70 flex items-center justify-center gap-1 text-white text-xs sm:text-sm font-black shadow active:scale-90 transition">
+        <button onclick="toggleSound(this)" id="sound-toggle-btn" class="h-9 px-2.5 rounded-full bg-white/30 border-2 border-white/70 flex items-center justify-center gap-1 text-white text-xs sm:text-sm font-black shadow active:scale-90 transition" title="تشغيل أو كتم الصوت">
           <span id="sound-icon" class="text-base">🔊</span>
         </button>
 
-        <button onclick="openSettingsModal()" class="w-9 h-9 rounded-full bg-white/30 border-2 border-white/70 flex items-center justify-center text-white text-lg shadow active:scale-90">
+        <button onclick="openSettingsModal()" class="w-9 h-9 rounded-full bg-white/30 border-2 border-white/70 flex items-center justify-center text-white text-lg shadow active:scale-90" title="الإعدادات">
           ⚙️
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Main Content -->
   <main class="max-w-xl mx-auto px-3.5 pt-3 space-y-3.5">
+
+    <!-- Map & Units Tab -->
     <section id="tab-map" class="space-y-3.5">
       <div class="flex items-center gap-3">
         <div class="text-5xl animate-float drop-shadow-md shrink-0 cursor-pointer" onclick="speakArabic('أهلاً يا بطل! اختار مجموعة الحروف وابدأ سلسلة الألعاب!', this)">
@@ -165,7 +173,9 @@
             أهلاً يا <span id="welcome-child-name" class="text-sky-600">مينا</span>! ادخل مجموعة الحروف والعب بالترتيب: وصل ← ركّب ← اختر من متعدد ← المجموعة التالية! 🎯
           </p>
           <div class="flex items-center justify-between gap-2 mt-1.5">
-            <p class="text-xs font-bold text-slate-500">منهج KG1: مجموعتان من الحروف والكلمات والحركات</p>
+            <p class="text-xs font-bold text-slate-500">
+              منهج KG1: مجموعتان من الحروف والكلمات والحركات
+            </p>
             <button onclick="speakArabic('أهلاً يا بطل! اختار مجموعة الحروف وابدأ سلسلة الألعاب!', this)" class="shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 text-xs font-black px-2.5 py-1 rounded-full active:scale-95 transition">
               <span class="speak-btn-icon">🔊</span> <span class="speak-btn-label">اسمع</span>
             </button>
@@ -173,6 +183,7 @@
         </div>
       </div>
 
+      <!-- Letter Groups Path -->
       <div class="bg-gradient-to-b from-[#35a7f7] to-[#1e88e5] rounded-3xl p-4 sm:p-5 border-4 border-white/60 shadow-xl relative overflow-hidden space-y-4">
         <div class="flex items-center justify-between">
           <span class="bg-white/25 text-white font-black text-sm px-3 py-1 rounded-full border border-white/40">
@@ -186,10 +197,13 @@
         <div id="units-container" class="space-y-4 relative z-10"></div>
       </div>
 
+      <!-- Daily Mission -->
       <div class="card-glossy rounded-2xl p-3.5">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-rose-100 border-2 border-rose-300 flex items-center justify-center text-3xl shrink-0">🎯</div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 border-2 border-rose-300 flex items-center justify-center text-3xl shrink-0">
+              🎯
+            </div>
             <div>
               <h2 class="font-black text-slate-800 text-base sm:text-lg">مهمة اليوم</h2>
               <p class="text-xs sm:text-sm font-bold text-slate-600">جاوب 5 أسئلة صح واكسب +50 عملة 🪙</p>
@@ -204,9 +218,12 @@
         </div>
       </div>
 
+      <!-- House & Lucky Wheel -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button onclick="openHouseModal()" class="card-glossy btn-3d rounded-2xl p-3 flex items-center gap-3 text-right w-full">
-          <div class="w-12 h-12 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-3xl shrink-0">🏠</div>
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-3xl shrink-0">
+            🏠
+          </div>
           <div class="flex-1">
             <h3 class="font-black text-slate-800 text-base">بيتي الجميل</h3>
             <p class="text-xs font-bold text-slate-600">زيّن بيتك بالعملات الذهبية</p>
@@ -215,7 +232,9 @@
         </button>
 
         <button onclick="openWheelModal()" class="card-glossy btn-3d rounded-2xl p-3 flex items-center gap-3 text-right w-full relative overflow-hidden">
-          <div class="w-12 h-12 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">🎡</div>
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0">
+            🎡
+          </div>
           <div class="flex-1">
             <div class="flex items-center gap-1.5">
               <h3 class="font-black text-slate-800 text-base">عجلة الحظ</h3>
@@ -227,6 +246,7 @@
       </div>
     </section>
 
+    <!-- Sticker Album Tab -->
     <section id="tab-album" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-4 shadow-lg border-4 border-amber-300 text-center">
         <h2 class="font-black text-2xl text-slate-800">📒 ألبوم الاستيكرز التشجيعي</h2>
@@ -235,6 +255,7 @@
       <div id="stickers-grid" class="grid grid-cols-2 gap-3.5"></div>
     </section>
 
+    <!-- Gift Box Tab -->
     <section id="tab-box" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-lg border-4 border-rose-300 text-center space-y-3">
         <div class="text-6xl animate-float">🎁</div>
@@ -242,7 +263,9 @@
         <p class="text-sm font-bold text-slate-600">كل ما تحل أسئلة وتجمع نجوم، بتكسب هدايا يومية!</p>
 
         <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-3">
-          <p class="font-extrabold text-amber-800 text-base" id="daily-chest-status">هديتك اليومية جاهزة للفتح! ✨</p>
+          <p class="font-extrabold text-amber-800 text-base" id="daily-chest-status">
+            هديتك اليومية جاهزة للفتح! ✨
+          </p>
           <button id="open-chest-btn" onclick="claimDailyChest()" class="btn-gold btn-3d w-full py-3.5 rounded-2xl font-black text-lg text-slate-900">
             افتح الصندوق الآن (+40 🪙 و +15 ⭐)
           </button>
@@ -264,6 +287,7 @@
       </div>
     </section>
 
+    <!-- Leaderboard Tab -->
     <section id="tab-friends" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-4 shadow-lg border-4 border-emerald-300 text-center">
         <h2 class="font-black text-2xl text-slate-800">🏆 لوحة أبطال KG1</h2>
@@ -273,6 +297,7 @@
     </section>
   </main>
 
+  <!-- Fixed Bottom Navigation -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t-2 border-sky-200 shadow-[0_-4px_15px_rgba(0,0,0,0.08)] px-2 py-1.5">
     <div class="max-w-xl mx-auto grid grid-cols-4 gap-1.5">
       <button onclick="switchTab('map')" id="nav-map" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl bg-amber-300 text-slate-900 font-black transition">
@@ -299,10 +324,14 @@
     </div>
   </nav>
 
+  <!-- Sequential Game Modal -->
   <div id="quiz-modal" class="fixed inset-0 z-40 hidden bg-sky-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
     <div class="bg-gradient-to-b from-white to-sky-50 w-full max-w-lg rounded-3xl border-4 border-amber-300 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
       <div class="bg-gradient-to-l from-sky-500 to-blue-600 p-3 text-white flex items-center justify-between gap-2">
-        <button onclick="closeQuizModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center font-black text-lg shrink-0">✖</button>
+        <button onclick="closeQuizModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center font-black text-lg shrink-0">
+          ✖
+        </button>
         <div class="text-center min-w-0 flex-1">
           <h3 id="quiz-unit-title" class="font-black text-base sm:text-lg truncate">مجموعة 1: د – ل – ت</h3>
           <div class="flex items-center justify-center gap-1 mt-1" id="quiz-dots"></div>
@@ -312,6 +341,7 @@
         </div>
       </div>
 
+      <!-- Game Sequence Bar -->
       <div class="bg-sky-100/90 px-3 py-2 border-b border-sky-200 flex items-center justify-between gap-1 text-xs font-black">
         <span id="step-pill-0" class="px-2.5 py-1 rounded-full bg-amber-300 text-slate-900">1. وصل</span>
         <span class="text-sky-400">←</span>
@@ -320,6 +350,7 @@
         <span id="step-pill-2" class="px-2.5 py-1 rounded-full bg-white text-slate-500 border border-sky-200">3. اختر</span>
       </div>
 
+      <!-- Active Game Stage -->
       <div id="active-game-area" class="p-4 sm:p-5 space-y-3.5 text-center">
         <div class="inline-block bg-purple-100 text-purple-800 border border-purple-300 font-extrabold text-xs px-3 py-1 rounded-full" id="quiz-skill-tag">
           لعبة التوصيل
@@ -345,6 +376,7 @@
         <div id="quiz-feedback" class="hidden rounded-2xl p-3 font-black text-base sm:text-lg"></div>
       </div>
 
+      <!-- Game End Summary Screen -->
       <div id="game-summary-area" class="hidden p-5 sm:p-6 text-center space-y-4">
         <div id="summary-badge-emoji" class="text-6xl animate-float">🌟</div>
         <h3 id="summary-heading-ar" class="font-black text-2xl text-emerald-700">أحسنت يا بطل!</h3>
@@ -365,6 +397,7 @@
     </div>
   </div>
 
+  <!-- Lucky Wheel Modal -->
   <div id="wheel-modal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl border-4 border-amber-400 p-5 text-center space-y-4 shadow-2xl relative">
       <button onclick="closeWheelModal()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-slate-100 font-black text-slate-600">✖</button>
@@ -381,7 +414,9 @@
           <span class="absolute bottom-6 right-14 font-black text-white text-sm drop-shadow">+30 🪙</span>
           <span class="absolute bottom-16 right-5 font-black text-white text-sm drop-shadow">+40 🪙</span>
           <span class="absolute top-16 right-5 font-black text-white text-sm drop-shadow">+25 🪙</span>
-          <div class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-white border-4 border-amber-400 flex items-center justify-center text-2xl shadow">🐥</div>
+          <div class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-white border-4 border-amber-400 flex items-center justify-center text-2xl shadow">
+            🐥
+          </div>
         </div>
       </div>
 
@@ -393,6 +428,7 @@
     </div>
   </div>
 
+  <!-- House & Shop Modal -->
   <div id="house-modal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
     <div class="bg-white w-full max-w-lg rounded-3xl border-4 border-orange-300 p-4 sm:p-5 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between">
@@ -418,6 +454,7 @@
     </div>
   </div>
 
+  <!-- Name Modal -->
   <div id="name-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-sky-300 p-5 text-center space-y-4 shadow-2xl">
       <div class="text-5xl">🐥</div>
@@ -430,6 +467,7 @@
     </div>
   </div>
 
+  <!-- Settings Modal -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-slate-300 p-5 text-center space-y-4 shadow-2xl">
       <h3 class="font-black text-xl text-slate-800">⚙️ إعدادات اللعبة</h3>
@@ -450,6 +488,7 @@
         unitNumber: 1,
         lettersLabel: 'د – ل – ت – ب – ح – ج',
         title: 'المجموعة الأولى: د ، ل ، ت ، ب ، ح ، ج',
+        subtitle: 'كلمات المجموعة: دُب • دِيك • لَيْمُون • تَاج • بَاب • بَلَح • حَبْل • جَبَل • جَمَل • جُبْن • حَمَل • لَحْم • لَبَن',
         themeEmoji: '🐪',
         sticker: { id: 'st_u1', emoji: '🐪', name: 'بطل مجموعة (د - ل - ت - ب - ح - ج)', soundWord: 'جَمَل' },
         words: [
@@ -530,4 +569,1258 @@
           },
           {
             question: 'ما صوت حرف اللام في كلمة (لَبَن)؟',
-            visual:
+            visual: '🥛 لَبَن',
+            speech: 'لَبَن! ما صوت حرف اللام في كلمة لبن؟',
+            options: [
+              { emoji: '⬆️', label: 'لَ', correct: true },
+              { emoji: '🔄', label: 'لُ', correct: false },
+              { emoji: '⬇️', label: 'لِ', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'unit2',
+        unitNumber: 2,
+        lettersLabel: 'خ – ن – س – م – أ – هـ',
+        title: 'المجموعة الثانية: خ ، ن ، س ، م ، أ ، هـ',
+        subtitle: 'كلمات المجموعة: نَحْلَة • خَرُوف • مِلْح • بِنْت • أُحِبّ • أَسَد • لَحْم • لَبَن • خَتَمَ • خَسّ • أَخ',
+        themeEmoji: '🐝',
+        sticker: { id: 'st_u2', emoji: '🐝', name: 'بطل مجموعة (خ - ن - س - م - أ - هـ)', soundWord: 'نَحْلَة' },
+        words: [
+          { word: 'نَحْلَة', emoji: '🐝', letters: ['نَـ', 'حَـ', 'لَـ', 'ة'] },
+          { word: 'خَرُوف', emoji: '🐑', letters: ['خَـ', 'رُ', 'و', 'ف'] },
+          { word: 'مِلْح', emoji: '🧂', letters: ['مِـ', 'لْ', 'ح'] },
+          { word: 'بِنْت', emoji: '👧', letters: ['بِـ', 'نْ', 'ت'] },
+          { word: 'أُحِبّ', emoji: '❤️', letters: ['أُ', 'حِـ', 'بّ'] },
+          { word: 'أَسَد', emoji: '🦁', letters: ['أَ', 'سَـ', 'د'] },
+          { word: 'لَحْم', emoji: '🥩', letters: ['لَـ', 'حَـ', 'م'] },
+          { word: 'لَبَن', emoji: '🥛', letters: ['لَـ', 'بَـ', 'ن'] },
+          { word: 'خَتَمَ', emoji: '🔖', letters: ['خَـ', 'تَـ', 'مَـ'] },
+          { word: 'خَسّ', emoji: '🥬', letters: ['خَـ', 'سّ'] },
+          { word: 'أَخ', emoji: '👦', letters: ['أَ', 'خ'] }
+        ],
+        mcqQuestions: [
+          {
+            question: 'اختار الصورة التي تبدأ بصوت (خَ)',
+            visual: 'خَ',
+            speech: 'خَ! اختار الصورة التي تبدأ بصوت خَ',
+            options: [
+              { emoji: '🐑', label: 'خَرُوف', correct: true },
+              { emoji: '🐝', label: 'نَحْلَة', correct: false },
+              { emoji: '👧', label: 'بِنْت', correct: false }
+            ]
+          },
+          {
+            question: 'اختار الكلمة المناسبة لصورة (🧂)',
+            visual: '🧂',
+            speech: 'اختار الكلمة المناسبة لصورة الملح',
+            options: [
+              { emoji: '🧂', label: 'مِلْح', correct: true },
+              { emoji: '🥬', label: 'خَسّ', correct: false },
+              { emoji: '🦁', label: 'أَسَد', correct: false }
+            ]
+          },
+          {
+            question: 'اختار الكلمة التي تبدأ بصوت (أُ)',
+            visual: 'أُ',
+            speech: 'أُ! اختار الكلمة التي تبدأ بصوت أُ',
+            options: [
+              { emoji: '❤️', label: 'أُحِبّ', correct: true },
+              { emoji: '👦', label: 'أَخ', correct: false },
+              { emoji: '🦁', label: 'أَسَد', correct: false }
+            ]
+          },
+          {
+            question: 'اختار صورة كلمة (بِنْت)',
+            visual: '👧 بِنْت',
+            speech: 'بِنْت! اختار صورة كلمة بنت',
+            options: [
+              { emoji: '👧', label: 'بِنْت', correct: true },
+              { emoji: '👦', label: 'أَخ', correct: false },
+              { emoji: '🐝', label: 'نَحْلَة', correct: false }
+            ]
+          },
+          {
+            question: 'اختار الكلمة التي تبدأ بصوت (أَ) لصورة (👦)',
+            visual: '👦 أَ',
+            speech: 'أَ! اختار الكلمة التي تبدأ بصوت أَ',
+            options: [
+              { emoji: '👦', label: 'أَخ', correct: true },
+              { emoji: '❤️', label: 'أُحِبّ', correct: false },
+              { emoji: '🐑', label: 'خَرُوف', correct: false }
+            ]
+          },
+          {
+            question: 'اختار صورة كلمة (خَسّ)',
+            visual: '🥬 خَسّ',
+            speech: 'خَسّ! اختار صورة كلمة خس',
+            options: [
+              { emoji: '🥬', label: 'خَسّ', correct: true },
+              { emoji: '🧂', label: 'مِلْح', correct: false },
+              { emoji: '🥩', label: 'لَحْم', correct: false }
+            ]
+          },
+          {
+            question: 'اختار الكلمة المناسبة لختم الأوراق (🔖)',
+            visual: '🔖',
+            speech: 'اختار الكلمة المناسبة لختم الأوراق',
+            options: [
+              { emoji: '🔖', label: 'خَتَمَ', correct: true },
+              { emoji: '🥛', label: 'لَبَن', correct: false },
+              { emoji: '🦁', label: 'أَسَد', correct: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const HOUSE_ITEMS = [
+      { id: 'plant', emoji: '🪴', name: 'نبتة خضراء', cost: 25 },
+      { id: 'teddy', emoji: '🧸', name: 'دبدوب لطيف', cost: 40 },
+      { id: 'ball', emoji: '⚽', name: 'كرة ملونة', cost: 35 },
+      { id: 'books', emoji: '📚', name: 'مكتبة قصص', cost: 50 },
+      { id: 'rocket', emoji: '🚀', name: 'صاروخ الفضاء', cost: 70 },
+      { id: 'crown', emoji: '👑', name: 'تاج البطل', cost: 100 }
+    ];
+
+    const STORAGE_KEY = 'kg1_arabic_adventure_v5';
+    const defaultState = {
+      childName: 'مينا',
+      stars: 0,
+      coins: 50,
+      soundEnabled: true,
+      missionCorrect: 0,
+      missionRewarded: false,
+      totalCorrect: 0,
+      completedUnits: [],
+      unlockedStickers: [],
+      ownedHouseItems: ['plant'],
+      lastChestDate: '',
+      lastWheelDate: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return { ...defaultState, ...parsed };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateUI();
+    }
+
+    let audioCtx = null;
+    let activeSpeakBtn = null;
+    let speakTimer = null;
+    let cachedVoices = [];
+    let fallbackAudio = null;
+    let speechRequestId = 0;
+
+    function refreshVoices() {
+      try {
+        if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+      } catch (e) { cachedVoices = []; }
+      return cachedVoices;
+    }
+
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function getAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      } catch (e) {}
+      return audioCtx;
+    }
+
+    function unlockAudio() {
+      getAudioContext();
+      refreshVoices();
+      document.removeEventListener('touchstart', unlockAudio);
+      document.removeEventListener('click', unlockAudio);
+    }
+    document.addEventListener('touchstart', unlockAudio, { passive: true });
+    document.addEventListener('click', unlockAudio, { passive: true });
+
+    function playTone(freq, type = 'sine', duration = 0.2, delay = 0, gainVal = 0.18, slideToFreq = null) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        if (slideToFreq) osc.frequency.linearRampToValueAtTime(slideToFreq, ctx.currentTime + delay + duration);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playPopSound() { playTone(620, 'sine', 0.09, 0, 0.14); }
+    function playSpeakCueSound() {
+      playTone(587.33, 'sine', 0.08, 0, 0.12);
+      playTone(783.99, 'sine', 0.1, 0.07, 0.12);
+    }
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.15, 0, 0.18);
+      playTone(659.25, 'triangle', 0.15, 0.1, 0.18);
+      playTone(783.99, 'triangle', 0.25, 0.2, 0.18);
+      playTone(1046.5, 'sine', 0.32, 0.32, 0.18);
+    }
+    function playWrongSound() {
+      playTone(330, 'sawtooth', 0.22, 0, 0.11, 290);
+      playTone(285, 'sawtooth', 0.24, 0.21, 0.11, 245);
+      playTone(235, 'sawtooth', 0.36, 0.43, 0.12, 165);
+    }
+    function playCoinSound() {
+      playTone(987.77, 'sine', 0.1, 0, 0.15);
+      playTone(1318.5, 'sine', 0.25, 0.08, 0.15);
+    }
+    function playFanfareSound() {
+      [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((n, idx) => playTone(n, 'triangle', 0.22, idx * 0.13, 0.2));
+    }
+
+    function resetSpeakBtn(btn) {
+      if (!btn) return;
+      btn.classList.remove('is-speaking');
+      const label = btn.querySelector('.speak-btn-label');
+      const icon = btn.querySelector('.speak-btn-icon');
+      if (label && btn.dataset.origLabel) label.textContent = btn.dataset.origLabel;
+      if (icon) icon.textContent = '🔊';
+    }
+    function setSpeakingBtn(btn, active) {
+      if (activeSpeakBtn && activeSpeakBtn !== btn) resetSpeakBtn(activeSpeakBtn);
+      if (!btn) return;
+      if (active) {
+        activeSpeakBtn = btn; btn.classList.add('is-speaking');
+        const label = btn.querySelector('.speak-btn-label');
+        const icon = btn.querySelector('.speak-btn-icon');
+        if (label) { if (!btn.dataset.origLabel) btn.dataset.origLabel = label.textContent; label.textContent = 'جاري النطق...'; }
+        if (icon) icon.textContent = '🗣️';
+      } else {
+        resetSpeakBtn(btn);
+        if (activeSpeakBtn === btn) activeSpeakBtn = null;
+      }
+    }
+
+    function findVoiceByLang(prefixList) {
+      const voices = refreshVoices();
+      for (const p of prefixList) {
+        const exact = voices.find(v => v.lang && v.lang.toLowerCase() === p.toLowerCase());
+        if (exact) return exact;
+      }
+      for (const p of prefixList) {
+        const partial = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(p.toLowerCase()));
+        if (partial) return partial;
+      }
+      return null;
+    }
+
+    // Browser speech first; online TTS is a fallback for phones whose system has no usable voice.
+    function playOnlineSpeech(text, lang, requestId, btnElement) {
+      if (!state.soundEnabled || requestId !== speechRequestId) return;
+      try {
+        if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(text);
+        const audio = new Audio(url);
+        fallbackAudio = audio;
+        audio.onended = () => { if (requestId === speechRequestId) setSpeakingBtn(btnElement, false); };
+        audio.onerror = () => { if (requestId === speechRequestId) setSpeakingBtn(btnElement, false); };
+        const promise = audio.play();
+        if (promise && promise.catch) promise.catch(() => setSpeakingBtn(btnElement, false));
+      } catch (e) { setSpeakingBtn(btnElement, false); }
+    }
+
+    function speakText(text, lang = 'ar', btnElement = null, cancelPrev = true) {
+      if (!state.soundEnabled || !text) return;
+      getAudioContext();
+      const requestId = ++speechRequestId;
+      if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+      if (fallbackAudio) { try { fallbackAudio.pause(); } catch(e) {} fallbackAudio = null; }
+      if ('speechSynthesis' in window && cancelPrev) {
+        try { window.speechSynthesis.cancel(); } catch(e) {}
+      }
+      setSpeakingBtn(btnElement, true);
+      if (cancelPrev) playSpeakCueSound();
+
+      const isEnglish = lang.toLowerCase().startsWith('en');
+      const onlineFallback = () => playOnlineSpeech(text, isEnglish ? 'en' : 'ar', requestId, btnElement);
+
+      const startNativeSpeech = () => {
+        if (requestId !== speechRequestId || !state.soundEnabled) return;
+        try {
+          if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            onlineFallback(); return;
+          }
+          const voice = isEnglish
+            ? findVoiceByLang(['en-US', 'en-GB', 'en'])
+            : findVoiceByLang(['ar-EG', 'ar-SA', 'ar']);
+
+          // Do not send Arabic text to the phone's default (often English) voice.
+          // If no Arabic voice is installed, use the online Arabic voice directly.
+          if (!isEnglish && !voice) { onlineFallback(); return; }
+
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = voice ? voice.lang : 'en-US';
+          if (voice) utter.voice = voice;
+          utter.rate = isEnglish ? 0.88 : 0.82;
+          utter.pitch = isEnglish ? 1.12 : 1.05;
+          utter.volume = 1;
+          let started = false;
+          let finished = false;
+          const fallback = () => {
+            if (requestId !== speechRequestId || started || finished) return;
+            try { window.speechSynthesis.cancel(); } catch(e) {}
+            onlineFallback();
+          };
+          utter.onstart = () => { started = true; if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; } };
+          utter.onend = () => { finished = true; if (requestId === speechRequestId) setSpeakingBtn(btnElement, false); };
+          utter.onerror = () => { if (requestId === speechRequestId) { finished = true; onlineFallback(); } };
+          speakTimer = setTimeout(fallback, 2600);
+          window.speechSynthesis.speak(utter);
+        } catch (e) { onlineFallback(); }
+      };
+
+      // Start the online Arabic audio immediately when the device has no Arabic voice.
+      // Calling audio.play() in the button's click stack avoids Android autoplay blocking.
+      refreshVoices();
+      const hasArabicVoice = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+      if (!isEnglish && !hasArabicVoice) { onlineFallback(); return; }
+
+      // Give Android a moment to settle its speech queue for installed native voices.
+      setTimeout(() => {
+        if (requestId !== speechRequestId) return;
+        refreshVoices();
+        startNativeSpeech();
+      }, 120);
+    }
+
+    function speakArabic(text, btnElement = null) {
+      const clean = (text || '').replace(/[^؀-ۿً-ٟ٠-٩0-9\s؟!،.]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (clean) speakText(clean, 'ar', btnElement, true);
+    }
+
+    function getChildNameEnglish() {
+      const raw = (state.childName || '').trim() || 'Champion';
+      const knownNames = { 'مينا': 'Mina', 'مارينا': 'Marina', 'آدم': 'Adam', 'يوسف': 'Youssef', 'جورج': 'George', 'كيرلس': 'Kyrillos', 'مريم': 'Mariam' };
+      return knownNames[raw] || raw;
+    }
+
+    function speakEnglishPraise(customPrefix = null) {
+      if (!state.soundEnabled) return;
+      const rawName = getChildNameEnglish();
+      const prefix = customPrefix || 'Very good';
+      const phrase = `${prefix} ${rawName}!`;
+      const enHeading = document.getElementById('summary-heading-en');
+      if (enHeading) enHeading.textContent = phrase;
+      speakText(phrase, 'en', null, true);
+      return phrase;
+    }
+
+    function speakBravoName() { return speakEnglishPraise('Bravo'); }
+
+    function toggleSound(btn) {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      if (state.soundEnabled) {
+        playCoinSound();
+        speakArabic('أهلاً يا بطل! هيا نلعب مع الحروف!', btn);
+      } else {
+        speechRequestId++;
+        if (speakTimer) clearTimeout(speakTimer);
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        try { if (fallbackAudio) fallbackAudio.pause(); } catch (e) {}
+        fallbackAudio = null;
+        setSpeakingBtn(activeSpeakBtn, false);
+      }
+    }
+
+    function updateUI() {
+      document.getElementById('child-name-display').textContent = state.childName;
+      document.getElementById('welcome-child-name').textContent = state.childName;
+      document.getElementById('house-child-name').textContent = state.childName;
+      document.getElementById('stars-count').textContent = state.stars;
+      document.getElementById('coins-count').textContent = state.coins;
+      document.getElementById('house-coins').textContent = state.coins;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      const missionVal = Math.min(state.missionCorrect, 5);
+      document.getElementById('mission-counter').textContent = `${missionVal}/5`;
+      document.getElementById('mission-bar').style.width = `${(missionVal / 5) * 100}%`;
+
+      document.getElementById('album-badge').textContent = state.unlockedStickers.length;
+      const todayStr = new Date().toDateString();
+      const chestReady = state.lastChestDate !== todayStr;
+      document.getElementById('box-badge').textContent = chestReady ? '1' : '0';
+      document.getElementById('box-badge').classList.toggle('hidden', !chestReady);
+
+      const wheelReady = state.lastWheelDate !== todayStr;
+      document.getElementById('wheel-badge').classList.toggle('hidden', !wheelReady);
+
+      document.getElementById('stat-correct').textContent = state.totalCorrect;
+      document.getElementById('stat-stickers').textContent = `${state.unlockedStickers.length} / ${UNITS_DATA.length}`;
+      document.getElementById('units-progress-badge').textContent = `${state.completedUnits.length} / ${UNITS_DATA.length} وحدة مكتملة`;
+
+      renderUnits();
+      renderAlbum();
+      renderLeaderboard();
+      renderHouse();
+    }
+
+    function renderUnits() {
+      const container = document.getElementById('units-container');
+      container.innerHTML = '';
+
+      UNITS_DATA.forEach((unit, index) => {
+        const isDone = state.completedUnits.includes(unit.id);
+        const wordChips = unit.words
+          .map(w => `<span class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 text-xs font-black text-slate-700">${w.emoji} ${w.word}</span>`)
+          .join('');
+
+        const card = `
+          <div class="bg-white rounded-3xl p-4 shadow-xl border-4 ${isDone ? 'border-amber-400' : 'border-sky-200'} space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-b from-emerald-300 to-emerald-500 border-4 border-amber-200 flex flex-col items-center justify-center shrink-0 shadow-inner">
+                <span class="text-2xl font-black text-white drop-shadow">${unit.themeEmoji}</span>
+                <span class="text-[11px] font-black text-amber-100">وحدة ${unit.unitNumber}</span>
+                ${isDone ? '<span class="absolute -top-2 -right-2 text-2xl">🏆</span>' : ''}
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-black text-slate-800 text-base sm:text-lg truncate">${unit.title}</h4>
+                  <span class="text-xs font-black px-2.5 py-0.5 rounded-full shrink-0 ${isDone ? 'bg-amber-300 text-slate-900' : 'bg-sky-100 text-sky-700'}">
+                    ${isDone ? 'مكتملة ✅' : '3 ألعاب'}
+                  </span>
+                </div>
+                <p class="text-xs font-bold text-slate-500 mt-0.5">
+                  الترتيب: وصل (5) ← اكتب (5) ← اختر من متعدد (5)
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${wordChips}
+            </div>
+
+            <button onclick="startUnitSequence(${index})" class="btn-green btn-3d w-full py-3 rounded-2xl text-white font-black text-base sm:text-lg">
+              ${isDone ? 'إعادة لعب المجموعة من البداية 🔄' : 'ابدأ المجموعة الآن (لعبة وصل أولاً) ▶️'}
+            </button>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    function renderAlbum() {
+      const grid = document.getElementById('stickers-grid');
+      grid.innerHTML = '';
+
+      UNITS_DATA.forEach(unit => {
+        const st = unit.sticker;
+        const unlocked = state.unlockedStickers.includes(st.id);
+
+        const card = `
+          <div onclick="${unlocked ? `celebrateSticker('${st.soundWord}', this)` : `speakArabic('خلّص ${unit.title} عشان تفتح الاستيكر ده', this)`}"
+               class="cursor-pointer rounded-3xl p-4 text-center border-4 transition active:scale-95 ${unlocked ? 'bg-gradient-to-b from-amber-50 to-yellow-100 border-amber-400 shadow-lg' : 'bg-white/70 border-slate-300 opacity-80'}">
+            <div class="text-6xl py-2 ${unlocked ? 'animate-float' : 'grayscale opacity-35'}">
+              ${st.emoji}
+            </div>
+            <h4 class="font-black text-base text-slate-800 mt-1">${unlocked ? st.name : 'استيكر مقفول 🔒'}</h4>
+            <p class="text-xs font-bold text-slate-500 mt-0.5">${unlocked ? `${st.soundWord} • اضغط للنطق 🔊` : unit.title}</p>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', card);
+      });
+    }
+
+    function celebrateSticker(word, el = null) {
+      playCorrectSound();
+      speakArabic(word, el);
+      setTimeout(() => speakBravoName(), 800);
+      launchConfetti();
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboard-list');
+      const competitors = [
+        { name: state.childName + ' (أنت)', stars: state.stars, avatar: '🐥', isUser: true },
+        { name: 'لولو البطلة', stars: 145, avatar: '🐰', isUser: false },
+        { name: 'تيمو الذكي', stars: 110, avatar: '🐻', isUser: false },
+        { name: 'سوسو الجميلة', stars: 85, avatar: '🐱', isUser: false },
+        { name: 'آدم المغامر', stars: 60, avatar: '🦁', isUser: false }
+      ].sort((a, b) => b.stars - a.stars);
+
+      list.innerHTML = '';
+      competitors.forEach((player, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const row = `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 ${player.isUser ? 'bg-amber-100 border-amber-400 shadow-md' : 'bg-white border-sky-100'}">
+            <div class="flex items-center gap-3">
+              <span class="font-black text-xl w-8 text-center">${medal}</span>
+              <span class="text-3xl">${player.avatar}</span>
+              <span class="font-black text-base text-slate-800">${player.name}</span>
+            </div>
+            <div class="flex items-center gap-1 bg-white px-3 py-1 rounded-full border border-amber-300 font-black text-slate-800">
+              <span>⭐</span>
+              <span>${player.stars}</span>
+            </div>
+          </div>
+        `;
+        list.insertAdjacentHTML('beforeend', row);
+      });
+    }
+
+    const GAME_SEQUENCE = ['match', 'spell', 'mcq'];
+    const ROUNDS_PER_GAME = 5;
+
+    let currentUnitIndex = 0;
+    let currentGameIndex = 0;
+    let currentRoundIndex = 0;
+    let isAnswering = false;
+    let currentSpeechText = '';
+    let roundItemsList = [];
+
+    let matchPairs = [];
+    let selectedMatchWord = null;
+    let matchedCount = 0;
+
+    let spellTargetWordObj = null;
+    let spellBuiltLetters = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildFiveWordPool(unitWords) {
+      const pool = [];
+      while (pool.length < ROUNDS_PER_GAME) {
+        pool.push(...shuffleArray(unitWords));
+      }
+      return pool.slice(0, ROUNDS_PER_GAME);
+    }
+
+    function rewardCorrectAnswer(customSpeak = '') {
+      playCorrectSound();
+      const cheers = ['أحسنت يا بطل! 🌟', 'ممتاز جداً! 👏', 'رائع يا شاطر! 🎉', 'إجابة صحيحة! ⭐'];
+      const cheerMsg = cheers[Math.floor(Math.random() * cheers.length)];
+      speakArabic(customSpeak || cheerMsg);
+
+      state.stars += 10;
+      state.coins += 20;
+      state.totalCorrect += 1;
+      state.missionCorrect += 1;
+
+      if (state.missionCorrect >= 5 && !state.missionRewarded) {
+        state.missionRewarded = true;
+        state.coins += 50;
+        setTimeout(() => playCoinSound(), 400);
+      }
+      saveState();
+      return cheerMsg;
+    }
+
+    function startUnitSequence(unitIdx) {
+      getAudioContext();
+      playPopSound();
+      currentUnitIndex = unitIdx;
+      currentGameIndex = 0;
+      currentRoundIndex = 0;
+
+      const unit = UNITS_DATA[currentUnitIndex];
+      document.getElementById('quiz-unit-title').textContent = unit.title;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      setupCurrentGame();
+    }
+
+    function updateGamePills() {
+      const labels = ['1. وصل', '2. اكتب', '3. اختر'];
+      labels.forEach((lbl, idx) => {
+        const pill = document.getElementById(`step-pill-${idx}`);
+        pill.textContent = lbl;
+        if (idx === currentGameIndex) {
+          pill.className = 'px-2.5 py-1 rounded-full bg-amber-300 text-slate-900 font-black shadow-sm';
+        } else if (idx < currentGameIndex) {
+          pill.className = 'px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 font-black';
+        } else {
+          pill.className = 'px-2.5 py-1 rounded-full bg-white text-slate-500 border border-sky-200 font-bold';
+        }
+      });
+    }
+
+    function updateRoundDots(stepIdx) {
+      document.getElementById('quiz-step-num').textContent = stepIdx + 1;
+      const dotsContainer = document.getElementById('quiz-dots');
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < ROUNDS_PER_GAME; i++) {
+        const dotClass = i < stepIdx ? 'bg-amber-300 w-3.5' : i === stepIdx ? 'bg-white w-5' : 'bg-white/40 w-2.5';
+        dotsContainer.insertAdjacentHTML('beforeend', `<span class="h-2 rounded-full transition-all ${dotClass}"></span>`);
+      }
+    }
+
+    function setupCurrentGame() {
+      const unit = UNITS_DATA[currentUnitIndex];
+      const gameType = GAME_SEQUENCE[currentGameIndex];
+      currentRoundIndex = 0;
+      isAnswering = false;
+
+      document.getElementById('active-game-area').classList.remove('hidden');
+      document.getElementById('game-summary-area').classList.add('hidden');
+      updateGamePills();
+
+      if (gameType === 'match') {
+        renderMatchRound();
+      } else if (gameType === 'spell') {
+        roundItemsList = buildFiveWordPool(unit.words);
+        renderSpellRound();
+      } else if (gameType === 'mcq') {
+        roundItemsList = shuffleArray(unit.mcqQuestions).slice(0, ROUNDS_PER_GAME);
+        renderMcqRound();
+      }
+    }
+
+    function renderMatchRound() {
+      const unit = UNITS_DATA[currentUnitIndex];
+      isAnswering = false;
+      selectedMatchWord = null;
+      matchedCount = 0;
+      updateRoundDots(currentRoundIndex);
+
+      matchPairs = shuffleArray(unit.words).slice(0, 3);
+      const shuffledPics = shuffleArray(matchPairs);
+
+      currentSpeechText = 'صل كل كلمة بالصورة المناسبة لها';
+      document.getElementById('quiz-skill-tag').textContent = `لعبة التوصيل (جولة ${currentRoundIndex + 1} من 5)`;
+      document.getElementById('quiz-question-text').textContent = 'اختر الكلمة أولاً ثم اضغط على صورتها';
+      document.getElementById('quiz-visual-cue').textContent = '🔗 توصيل';
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.className = 'grid grid-cols-2 gap-3 pt-1';
+      grid.innerHTML = `
+        <div id="match-words-col" class="space-y-2.5"></div>
+        <div id="match-pics-col" class="space-y-2.5"></div>
+      `;
+
+      const wordsCol = document.getElementById('match-words-col');
+      const picsCol = document.getElementById('match-pics-col');
+
+      matchPairs.forEach((item, idx) => {
+        const wBtn = document.createElement('button');
+        wBtn.id = `match-word-${idx}`;
+        wBtn.className = 'btn-3d w-full bg-white border-4 border-sky-300 rounded-2xl py-3 px-2 font-black text-xl text-slate-800 haraka-highlight shadow';
+        wBtn.textContent = item.word;
+        wBtn.onclick = () => selectMatchWord(idx, wBtn);
+        wordsCol.appendChild(wBtn);
+      });
+
+      shuffledPics.forEach((item) => {
+        const realIdx = matchPairs.findIndex(m => m.word === item.word);
+        const pBtn = document.createElement('button');
+        pBtn.id = `match-pic-${realIdx}`;
+        pBtn.className = 'btn-3d w-full bg-amber-50 border-4 border-amber-300 rounded-2xl py-2.5 px-2 font-black text-3xl shadow';
+        pBtn.textContent = item.emoji;
+        pBtn.onclick = () => selectMatchPic(realIdx, pBtn);
+        picsCol.appendChild(pBtn);
+      });
+
+      setTimeout(() => {
+        speakArabic(currentSpeechText, document.getElementById('speak-question-btn'));
+      }, 150);
+    }
+
+    function selectMatchWord(idx, btn) {
+      if (isAnswering || btn.dataset.matched === 'true') return;
+      document.querySelectorAll('[id^="match-word-"]').forEach(el => {
+        if (el.dataset.matched !== 'true') {
+          el.classList.remove('border-purple-600', 'bg-purple-100');
+          el.classList.add('border-sky-300', 'bg-white');
+        }
+      });
+      selectedMatchWord = idx;
+      btn.classList.remove('border-sky-300', 'bg-white');
+      btn.classList.add('border-purple-600', 'bg-purple-100');
+      speakArabic(matchPairs[idx].word, btn);
+    }
+
+    function selectMatchPic(picIdx, btn) {
+      if (isAnswering || btn.dataset.matched === 'true') return;
+      const feedbackEl = document.getElementById('quiz-feedback');
+
+      if (selectedMatchWord === null) {
+        playPopSound();
+        speakArabic(matchPairs[picIdx].word, btn);
+        feedbackEl.textContent = 'اختر الكلمة أولاً ثم اضغط على صورتها 👆';
+        feedbackEl.className = 'rounded-2xl p-2.5 font-black text-sm bg-sky-100 text-sky-800 border-2 border-sky-300';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      const wordBtn = document.getElementById(`match-word-${selectedMatchWord}`);
+      if (selectedMatchWord === picIdx) {
+        playCorrectSound();
+        speakArabic(matchPairs[picIdx].word, btn);
+        wordBtn.dataset.matched = 'true';
+        btn.dataset.matched = 'true';
+        wordBtn.className = 'w-full bg-emerald-100 border-4 border-emerald-500 rounded-2xl py-3 px-2 font-black text-xl text-emerald-900 haraka-highlight';
+        btn.className = 'w-full bg-emerald-100 border-4 border-emerald-500 rounded-2xl py-2.5 px-2 font-black text-3xl';
+        selectedMatchWord = null;
+        matchedCount++;
+
+        if (matchedCount === matchPairs.length) {
+          isAnswering = true;
+          const cheerMsg = rewardCorrectAnswer('أحسنت! وصلت كل الكلمات صح');
+          feedbackEl.textContent = `${cheerMsg} (+10 ⭐ و +20 🪙)`;
+          feedbackEl.className = 'rounded-2xl p-3 font-black text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-400 animate-pop';
+          feedbackEl.classList.remove('hidden');
+          setTimeout(advanceRoundOrShowNextGame, 1150);
+        }
+      } else {
+        playWrongSound();
+        btn.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50');
+        speakArabic('حاول تاني يا بطل');
+        feedbackEl.textContent = 'اختيار خطأ! حاول تاني يا بطل 😔';
+        feedbackEl.className = 'rounded-2xl p-2.5 font-black text-sm bg-rose-100 text-rose-800 border-2 border-rose-300';
+        feedbackEl.classList.remove('hidden');
+        setTimeout(() => {
+          btn.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50');
+          btn.classList.add('border-amber-300', 'bg-amber-50');
+        }, 550);
+      }
+    }
+
+    function renderSpellRound() {
+      isAnswering = false;
+      spellTargetWordObj = roundItemsList[currentRoundIndex];
+      spellBuiltLetters = [];
+      updateRoundDots(currentRoundIndex);
+
+      currentSpeechText = spellTargetWordObj.word;
+      document.getElementById('quiz-skill-tag').textContent = `لعبة ركّب الكلمة (جولة ${currentRoundIndex + 1} من 5)`;
+      document.getElementById('quiz-question-text').textContent = 'اضغط على الحروف لتكوين كلمة الصورة';
+      document.getElementById('quiz-visual-cue').innerHTML = `
+        <div class="text-5xl">${spellTargetWordObj.emoji}</div>
+        <div id="spell-slots" class="mt-2 min-h-[46px] flex items-center justify-center gap-1.5 text-2xl font-black text-emerald-700 bg-amber-50 rounded-xl px-3 py-1 border border-amber-200 haraka-highlight"></div>
+      `;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const distractors = ['دَ', 'لَ', 'تُ', 'خَ', 'نِ', 'سَ'];
+      const pool = shuffleArray([
+        ...spellTargetWordObj.letters,
+        ...shuffleArray(distractors).slice(0, 2)
+      ]);
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.className = 'flex flex-wrap justify-center gap-2 pt-1';
+      grid.innerHTML = '';
+
+      pool.forEach((ltr) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-3d bg-white hover:bg-sky-50 border-4 border-sky-300 rounded-2xl w-16 h-16 font-black text-2xl text-slate-800 haraka-highlight shadow';
+        btn.textContent = ltr;
+        btn.onclick = () => handleSpellLetterClick(ltr, btn);
+        grid.appendChild(btn);
+      });
+
+      updateSpellSlotsDisplay();
+      setTimeout(() => {
+        speakArabic(spellTargetWordObj.word, document.getElementById('speak-question-btn'));
+      }, 150);
+    }
+
+    function updateSpellSlotsDisplay() {
+      const slotsEl = document.getElementById('spell-slots');
+      if (!slotsEl) return;
+      slotsEl.textContent = spellBuiltLetters.length ? spellBuiltLetters.join(' ') : 'ركّب الكلمة هنا...';
+    }
+
+    function handleSpellLetterClick(ltr, btn) {
+      if (isAnswering) return;
+      const nextIndex = spellBuiltLetters.length;
+      const expectedLtr = spellTargetWordObj.letters[nextIndex];
+      const feedbackEl = document.getElementById('quiz-feedback');
+
+      if (ltr === expectedLtr) {
+        playPopSound();
+        speakArabic(ltr, btn);
+        spellBuiltLetters.push(ltr);
+        btn.disabled = true;
+        btn.classList.remove('border-sky-300', 'bg-white');
+        btn.classList.add('border-emerald-400', 'bg-emerald-100', 'opacity-75');
+        updateSpellSlotsDisplay();
+
+        if (spellBuiltLetters.length === spellTargetWordObj.letters.length) {
+          isAnswering = true;
+          const cheerMsg = rewardCorrectAnswer(`${spellTargetWordObj.word}! أحسنت يا بطل`);
+          feedbackEl.textContent = `${cheerMsg} (${spellTargetWordObj.word}) (+10 ⭐ و +20 🪙)`;
+          feedbackEl.className = 'rounded-2xl p-3 font-black text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-400 animate-pop';
+          feedbackEl.classList.remove('hidden');
+          setTimeout(advanceRoundOrShowNextGame, 1250);
+        }
+      } else {
+        playWrongSound();
+        btn.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50');
+        speakArabic('حاول تاني يا بطل');
+        feedbackEl.textContent = 'اختيار خطأ! الحرف ده مش مكانه دلوقتي 😔';
+        feedbackEl.className = 'rounded-2xl p-2.5 font-black text-sm bg-rose-100 text-rose-800 border-2 border-rose-300';
+        feedbackEl.classList.remove('hidden');
+        setTimeout(() => {
+          btn.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50');
+          btn.classList.add('border-sky-300', 'bg-white');
+        }, 550);
+      }
+    }
+
+    function renderMcqRound() {
+      isAnswering = false;
+      const q = roundItemsList[currentRoundIndex];
+      updateRoundDots(currentRoundIndex);
+
+      currentSpeechText = q.speech;
+      document.getElementById('quiz-skill-tag').textContent = `اختر من متعدد (سؤال ${currentRoundIndex + 1} من 5)`;
+      document.getElementById('quiz-question-text').textContent = q.question;
+      document.getElementById('quiz-visual-cue').textContent = q.visual;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      optionsGrid.className = 'grid grid-cols-3 gap-2.5 sm:gap-3 pt-1';
+      optionsGrid.innerHTML = '';
+
+      shuffleArray(q.options).forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-3d bg-white hover:bg-sky-50 border-4 border-sky-300 rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 shadow-md transition min-h-[115px]';
+        btn.innerHTML = `
+          <span class="text-3xl sm:text-4xl">${opt.emoji}</span>
+          <span class="font-black text-lg sm:text-xl text-slate-800 haraka-highlight">${opt.label}</span>
+        `;
+        btn.onclick = () => handleMcqSelect(btn, opt);
+        optionsGrid.appendChild(btn);
+      });
+
+      setTimeout(() => {
+        speakArabic(currentSpeechText, document.getElementById('speak-question-btn'));
+      }, 150);
+    }
+
+    function handleMcqSelect(btnElement, option) {
+      if (isAnswering) return;
+      const feedbackEl = document.getElementById('quiz-feedback');
+
+      if (option.correct) {
+        isAnswering = true;
+        btnElement.classList.remove('border-sky-300', 'bg-white');
+        btnElement.classList.add('border-emerald-500', 'bg-emerald-100', 'animate-pop');
+
+        const cheerMsg = rewardCorrectAnswer(`${option.label}! أحسنت يا بطل`);
+        feedbackEl.textContent = `${cheerMsg} (+10 ⭐ و +20 🪙)`;
+        feedbackEl.className = 'rounded-2xl p-3 font-black text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-400 animate-pop';
+        feedbackEl.classList.remove('hidden');
+        setTimeout(advanceRoundOrShowNextGame, 1200);
+      } else {
+        playWrongSound();
+        btnElement.classList.remove('border-sky-300', 'bg-white');
+        btnElement.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
+
+        feedbackEl.textContent = 'اختيار خطأ! حاول تاني يا بطل 😔';
+        feedbackEl.className = 'rounded-2xl p-3 font-black text-base bg-rose-100 text-rose-800 border-2 border-rose-300';
+        feedbackEl.classList.remove('hidden');
+
+        speakArabic('حاول تاني يا بطل');
+        setTimeout(() => {
+          btnElement.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50');
+          btnElement.classList.add('border-sky-300', 'bg-white');
+        }, 550);
+      }
+    }
+
+    function advanceRoundOrShowNextGame() {
+      if (currentRoundIndex < ROUNDS_PER_GAME - 1) {
+        currentRoundIndex++;
+        const gameType = GAME_SEQUENCE[currentGameIndex];
+        if (gameType === 'match') renderMatchRound();
+        else if (gameType === 'spell') renderSpellRound();
+        else if (gameType === 'mcq') renderMcqRound();
+      } else {
+        showGameEndSummary();
+      }
+    }
+
+    function showGameEndSummary() {
+      const unit = UNITS_DATA[currentUnitIndex];
+      const gameType = GAME_SEQUENCE[currentGameIndex];
+      const isLastGameInUnit = currentGameIndex === GAME_SEQUENCE.length - 1;
+      const hasNextUnit = currentUnitIndex < UNITS_DATA.length - 1;
+
+      state.stars += 20;
+      state.coins += 30;
+
+      if (isLastGameInUnit) {
+        if (!state.completedUnits.includes(unit.id)) {
+          state.completedUnits.push(unit.id);
+        }
+        if (!state.unlockedStickers.includes(unit.sticker.id)) {
+          state.unlockedStickers.push(unit.sticker.id);
+        }
+      }
+      saveState();
+
+      playFanfareSound();
+      launchConfetti();
+
+      document.getElementById('active-game-area').classList.add('hidden');
+      document.getElementById('game-summary-area').classList.remove('hidden');
+
+      const gameNamesAr = {
+        match: 'لعبة التوصيل',
+        spell: 'لعبة ركّب الكلمة',
+        mcq: 'لعبة اختر من متعدد'
+      };
+
+      const safeName = getChildNameEnglish();
+      const praisePrefix = currentGameIndex === 0 ? 'Bravo' : 'Very good';
+      const englishPraiseText = `${praisePrefix} ${safeName}`;
+
+      document.getElementById('summary-badge-emoji').textContent = isLastGameInUnit ? '🏆' : '🌟';
+      document.getElementById('summary-heading-ar').textContent = isLastGameInUnit
+        ? `مبروك يا ${state.childName}! خلصت ${unit.title}!`
+        : `أحسنت يا ${state.childName}! خلصت ${gameNamesAr[gameType]}!`;
+      document.getElementById('summary-heading-en').textContent = englishPraiseText;
+      document.getElementById('summary-subtitle').textContent = isLastGameInUnit
+        ? `فتحت استيكر (${unit.sticker.name}) وجاهز للوحدة الجديدة!`
+        : `أنهيت 5 جولات من ${gameNamesAr[gameType]} بنجاح!`;
+
+      const actionBtn = document.getElementById('next-step-action-btn');
+      actionBtn.dataset.praisePrefix = praisePrefix;
+      if (currentGameIndex === 0) {
+        actionBtn.textContent = 'اللعبة الجديدة — ركّب الكلمة ✍️';
+        actionBtn.className = 'btn-green btn-3d w-full py-4 rounded-2xl text-white font-black text-xl';
+      } else if (currentGameIndex === 1) {
+        actionBtn.textContent = 'كمل التحدى يا بطل — اختر من متعدد 🎯';
+        actionBtn.className = 'btn-blue btn-3d w-full py-4 rounded-2xl text-white font-black text-xl';
+      } else if (hasNextUnit) {
+        const nextUnit = UNITS_DATA[currentUnitIndex + 1];
+        actionBtn.textContent = `كمل يا بطل — ${nextUnit.title} 🚀`;
+        actionBtn.className = 'btn-purple btn-3d w-full py-4 rounded-2xl text-white font-black text-xl';
+      } else {
+        actionBtn.textContent = 'كمل يا بطل — أنهيت كل الوحدات! 🎉';
+        actionBtn.className = 'btn-gold btn-3d w-full py-4 rounded-2xl text-slate-900 font-black text-xl';
+      }
+
+      speakEnglishPraise(praisePrefix);
+    }
+
+    function handleNextStepAction() {
+      const btn = document.getElementById('next-step-action-btn');
+      const prefix = (btn && btn.dataset.praisePrefix) || (currentGameIndex === 0 ? 'Bravo' : 'Very good');
+      speakEnglishPraise(prefix);
+      const isLastGameInUnit = currentGameIndex === GAME_SEQUENCE.length - 1;
+      const hasNextUnit = currentUnitIndex < UNITS_DATA.length - 1;
+
+      if (!isLastGameInUnit) {
+        currentGameIndex++;
+        setupCurrentGame();
+      } else if (hasNextUnit) {
+        currentUnitIndex++;
+        currentGameIndex = 0;
+        currentRoundIndex = 0;
+        document.getElementById('quiz-unit-title').textContent = UNITS_DATA[currentUnitIndex].title;
+        setupCurrentGame();
+      } else {
+        closeQuizModal();
+      }
+    }
+
+    function speakCurrentQuestion(btnElement = null) {
+      const targetBtn = btnElement || document.getElementById('speak-question-btn');
+      const gameType = GAME_SEQUENCE[currentGameIndex];
+      if (gameType === 'spell' && spellTargetWordObj) {
+        speakArabic(spellTargetWordObj.word, targetBtn);
+      } else if (gameType === 'mcq' && roundItemsList[currentRoundIndex]) {
+        speakArabic(roundItemsList[currentRoundIndex].speech, targetBtn);
+      } else {
+        speakArabic(currentSpeechText || 'صل كل كلمة بالصورة المناسبة لها', targetBtn);
+      }
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quiz-modal').classList.add('hidden');
+    }
+
+    let currentRotation = 0;
+
+    function openWheelModal() {
+      playPopSound();
+      document.getElementById('wheel-result-text').textContent = '';
+      document.getElementById('wheel-modal').classList.remove('hidden');
+    }
+
+    function closeWheelModal() {
+      document.getElementById('wheel-modal').classList.add('hidden');
+    }
+
+    function spinLuckyWheel() {
+      const btn = document.getElementById('spin-wheel-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const prizes = [20, 25, 40, 30, 15, 50];
+      const randomIndex = Math.floor(Math.random() * prizes.length);
+      const prizeCoins = prizes[randomIndex];
+
+      const extraSpins = 360 * 5;
+      const targetAngle = extraSpins + (randomIndex * 60) + 30;
+      currentRotation += targetAngle;
+
+      const spinner = document.getElementById('wheel-spinner');
+      spinner.style.transform = `rotate(${currentRotation}deg)`;
+
+      for (let i = 0; i < 12; i++) {
+        playTone(450 + (i * 25), 'sine', 0.05, i * 0.25, 0.12);
+      }
+
+      setTimeout(() => {
+        playCoinSound();
+        launchConfetti();
+        state.coins += prizeCoins;
+        state.lastWheelDate = new Date().toDateString();
+        saveState();
+
+        const resText = `🎉 مبروك! كسبت +${prizeCoins} عملة ذهبية! 🪙`;
+        document.getElementById('wheel-result-text').textContent = resText;
+        speakArabic(`مبروك كسبت ${prizeCoins} عملة ذهبية`);
+        setTimeout(() => speakBravoName(), 900);
+
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }, 4100);
+    }
+
+    function openHouseModal() {
+      playPopSound();
+      renderHouse();
+      document.getElementById('house-modal').classList.remove('hidden');
+    }
+
+    function closeHouseModal() {
+      document.getElementById('house-modal').classList.add('hidden');
+    }
+
+    function renderHouse() {
+      const display = document.getElementById('house-display-items');
+      const shop = document.getElementById('house-shop-grid');
+      if (!display || !shop) return;
+
+      display.innerHTML = '<span class="animate-float">🐥</span>';
+      state.ownedHouseItems.forEach(itemId => {
+        const item = HOUSE_ITEMS.find(i => i.id === itemId);
+        if (item) {
+          display.insertAdjacentHTML('beforeend', `<span class="drop-shadow-md">${item.emoji}</span>`);
+        }
+      });
+
+      shop.innerHTML = '';
+      HOUSE_ITEMS.forEach(item => {
+        const owned = state.ownedHouseItems.includes(item.id);
+        const btn = `
+          <button onclick="buyHouseItem('${item.id}')" class="btn-3d rounded-2xl p-2.5 border-2 text-center flex flex-col items-center justify-between ${owned ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+            <span class="text-3xl">${item.emoji}</span>
+            <span class="font-extrabold text-xs text-slate-800 mt-1">${item.name}</span>
+            <span class="mt-1.5 text-xs font-black px-2.5 py-0.5 rounded-full ${owned ? 'bg-emerald-200 text-emerald-800' : 'bg-yellow-300 text-slate-900'}">
+              ${owned ? 'في بيتك ✅' : `${item.cost} 🪙`}
+            </span>
+          </button>
+        `;
+        shop.insertAdjacentHTML('beforeend', btn);
+      });
+    }
+
+    function buyHouseItem(itemId) {
+      const item = HOUSE_ITEMS.find(i => i.id === itemId);
+      if (!item || state.ownedHouseItems.includes(itemId)) return;
+
+      if (state.coins >= item.cost) {
+        state.coins -= item.cost;
+        state.ownedHouseItems.push(itemId);
+        playCoinSound();
+        speakArabic(`جميل! اشتريت ${item.name}`);
+        saveState();
+      } else {
+        playWrongSound();
+        speakArabic('محتاج عملات أكتر يا بطل، حل أسئلة واكسب عملات');
+      }
+    }
+
+    function claimDailyChest() {
+      const todayStr = new Date().toDateString();
+      if (state.lastChestDate === todayStr) {
+        speakArabic('فتحت صندوق النهاردة خلاص، تعالى بكرة لهدية جديدة');
+        return;
+      }
+
+      state.lastChestDate = todayStr;
+      state.coins += 40;
+      state.stars += 15;
+      playFanfareSound();
+      launchConfetti();
+      saveState();
+
+      document.getElementById('daily-chest-status').textContent = '🎉 تم فتح هدية اليوم! ارجع بكرة لهدية جديدة!';
+      document.getElementById('open-chest-btn').textContent = 'تم استلام هدية اليوم ✅';
+      speakArabic('مبروك هديتك اليومية يا بطل');
+      setTimeout(() => speakBravoName(), 900);
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['map', 'friends', 'album', 'box'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          navBtn.classList.add('bg-amber-300', 'text-slate-900');
+          navBtn.classList.remove('text-slate-600');
+        } else {
+          navBtn.classList.remove('bg-amber-300', 'text-slate-900');
+          navBtn.classList.add('text-slate-600');
+        }
+      });
+      playPopSound();
+    }
+
+    function openNameModal() {
+      playPopSound();
+      document.getElementById('name-input').value = state.childName;
+      document.getElementById('name-modal').classList.remove('hidden');
+    }
+
+    function closeNameModal() {
+      document.getElementById('name-modal').classList.add('hidden');
+    }
+
+    function saveChildName() {
+      const val = document.getElementById('name-input').value.trim();
+      if (val) {
+        state.childName = val;
+        saveState();
+        speakArabic(`أهلاً يا ${val}`);
+      }
+      closeNameModal();
+    }
+
+    function openSettingsModal() {
+      playPopSound();
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    let resetConfirmStep = false;
+    function confirmResetProgress() {
+      const btn = document.getElementById('reset-btn');
+      if (!resetConfirmStep) {
+        resetConfirmStep = true;
+        btn.textContent = '⚠️ اضغط تاني للتأكيد ومسح النقاط';
+        setTimeout(() => {
+          resetConfirmStep = false;
+          btn.textContent = '🔄 إعادة ضبط التقدم من البداية';
+        }, 3500);
+      } else {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultState));
+        resetConfirmStep = false;
+        saveState();
+        closeSettingsModal();
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#b87cff', '#ff9f43'];
+
+      for (let i = 0; i < 75; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 150,
+          w: 8 + Math.random() * 8,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 3 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3,
+          rot: Math.random() * 360
+        });
+      }
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateUI();
+      const todayStr = new Date().toDateString();
+      if (state.lastChestDate === todayStr) {
+        document.getElementById('daily-chest-status').textContent = '🎉 تم فتح هدية اليوم! ارجع بكرة لهدية جديدة!';
+        document.getElementById('open-chest-btn').textContent = 'تم استلام هدية اليوم ✅';
+      }
+    });
+  </script>
+</body>
+</html>
